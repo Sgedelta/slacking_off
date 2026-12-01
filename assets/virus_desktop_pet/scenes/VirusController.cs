@@ -32,6 +32,10 @@ public partial class VirusController : Node2D
 	public const float WANDER_ARRIVED_DIST = 150;
 
 	// === Exported Vars === (PascalCase)
+	/// <summary>
+	/// the chance (per second) that the virus will request starting a new game. Divide 1 by this to estimate the amount of time it will take for the virus to request a game when it is able to.
+	/// </summary>
+	[Export] Curve ChanceLeaveWanderByTime;
 	[Export] Vector2 GrabbedVisualOffset = new Vector2(0, -75);
 	[Export] float MinWanderTimeBeforeOpenRequest = 1.0f; //Min time between games
 	[Export] CollisionShape2D WanderRegion;
@@ -62,7 +66,7 @@ public partial class VirusController : Node2D
 	{
 		get;
 		private set;
-	} = VirusState.SEEK_GAME;
+	} = VirusState.WANDER;
 
 	public Vector2 DisplayGlobalPos
 	{
@@ -96,9 +100,14 @@ public partial class VirusController : Node2D
 	private Timer _retargetTimer;
     private Vector2 _wanderSpeed = new Vector2(200.0f, 400.0f);
 
-    // === Godot Methods ===
-
     public VirusController()
+
+	private float _timeInState;
+	private bool _startedGameRecently = false;
+	
+	// === Godot Methods ===
+	
+	public VirusController()
 	{
 		//runs when the object is created in memory, Parent -> Child
 		_rng = new RandomNumberGenerator();
@@ -155,6 +164,7 @@ public partial class VirusController : Node2D
 		_gameStartTimer.Timeout += () =>
 		{
 			EmitSignal(SignalName.RequestGame);
+			_startedGameRecently = true;
 		};
 
 		_retargetTimer = GetNode<Timer>("%RetargetTimer");
@@ -174,13 +184,23 @@ public partial class VirusController : Node2D
 		}
 		else if (!RB.Freeze)
 		{
-			
+			(bool, VirusState) stateChange; //not checking here, as we don't want to roll every frame in some states (wander)
+			_timeInState += dt;	
 			switch (State)
 			{
 				case VirusState.WANDER:
 					if(RB.GlobalPosition.DistanceSquaredTo(_targetLocation) <= WANDER_ARRIVED_DIST * WANDER_ARRIVED_DIST)
 					{
-                        SetTargetLocation(GetGlobalWanderLoc(), true);
+						stateChange = CheckStateChange(State);
+						if (stateChange.Item1)
+						{
+							State = stateChange.Item2;
+						}
+						else
+						{
+                            SetTargetLocation(GetGlobalWanderLoc(), true);
+                        }
+
                     }
 					else
 					{
@@ -201,19 +221,37 @@ public partial class VirusController : Node2D
 
 				case VirusState.SEEK_GAME:
 
-					if(IsInstanceValid(_retargetTimer) && _retargetTimer.IsStopped())
+					if (IsInstanceValid(_retargetTimer) && _retargetTimer.IsStopped())
 					{
 						_retargetTimer.Start();
-                        // find the nearest folder and seek it
-                        EmitSignal(SignalName.RequestSeekToGameFolder);
-                    }
-
-					if (_enteredGameFolders.Count != 0)
-					{
-						// start a game if we are in a folder
+						// find the nearest folder and seek it
+						EmitSignal(SignalName.RequestSeekToGameFolder);
 					}
 
-                    RB.ApplyCentralImpulse(GetImpulseToAchieveVel((_targetLocation - RB.GlobalPosition).Normalized() * _wanderSpeed));
+					// opens games from timer of entering folder
+					stateChange = CheckStateChange(State);
+
+					if (stateChange.Item1)
+					{
+						State = stateChange.Item2;
+					}
+					else
+					{
+                        RB.ApplyCentralImpulse(GetImpulseToAchieveVel((_targetLocation - RB.GlobalPosition).Normalized() * _wanderSpeed));
+                    }
+
+
+                    break;
+
+				case VirusState.ASLEEP:
+
+                    stateChange = CheckStateChange(State);
+
+					if (stateChange.Item1)
+					{
+						State = stateChange.Item2;
+					}
+					// TODO: the actual stuff for "sleeping" animations, etc.
 
                     break;
 			}
@@ -259,6 +297,55 @@ public partial class VirusController : Node2D
     }
 
     // === Further Methods === (PascalCase, local variables camelCase)
+
+	public (bool, VirusState) CheckStateChange(VirusState oldState)
+	{
+		VirusState newState = oldState;
+		switch(State)
+		{
+			case VirusState.WANDER:
+				float leaveWanderTimeRoll = _rng.Randf();
+				if(leaveWanderTimeRoll <= ChanceLeaveWanderByTime.Sample(_timeInState))
+				{
+					if(_rng.RandfRange(0, Energy) > _rng.RandfRange(0, MAX_ENERGY - Energy))
+					{
+						newState = VirusState.SEEK_GAME;
+					}
+					else
+					{
+						newState = VirusState.ASLEEP;
+					}
+				}
+				break;
+
+			case VirusState.ASLEEP:
+				// TODO: Make more developed! for now just sleeps for 10 seconds..
+				if(_timeInState > 10.0f)
+				{
+					newState = VirusState.WANDER;
+				}
+
+				break;
+
+			case VirusState.SEEK_GAME:
+				if (_startedGameRecently)
+				{
+					_startedGameRecently = false;
+					newState = VirusState.WANDER;
+				}
+				break;
+
+		}
+
+		// reset time in state
+        if (newState != oldState)
+		{
+			_timeInState = 0;
+			return (true, newState);
+		}
+
+		return (false, newState);
+	}
 
     public void IntegrateRBForces(PhysicsDirectBodyState2D state)
     {

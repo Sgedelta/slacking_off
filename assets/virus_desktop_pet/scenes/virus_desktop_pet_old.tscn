@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dumuuxp2k3jjk"]
 
 [ext_resource type="PhysicsMaterial" uid="uid://mi2p80c4rhhg" path="res://assets/virus_desktop_pet/resources/virus_desktop_physics_mat.tres" id="1_d2qcn"]
-[ext_resource type="Script" uid="uid://8cbuo70ck66e" path="res://assets/virus_desktop_pet/scenes/VirusControllerOLD.cs" id="2_2novf"]
+[ext_resource type="Script" uid="uid://8cbuo70ck66e" path="res://assets/virus_desktop_pet/src/VirusControllerOLD.cs" id="2_2novf"]
 [ext_resource type="Texture2D" uid="uid://c5oewdpyjpmw7" path="res://assets/multitask_minigame/sprites/TEMP_virus_pout.png" id="2_n5fou"]
 [ext_resource type="Texture2D" uid="uid://bf6anknlgwk7o" path="res://icon.svg" id="4_ropox"]
 

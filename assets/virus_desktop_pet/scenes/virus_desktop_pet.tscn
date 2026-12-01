@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://chwvq4sr57jms"]
 
-[ext_resource type="Script" uid="uid://c8db5yht5bm7i" path="res://assets/virus_desktop_pet/scenes/VirusController.cs" id="1_ropox"]
+[ext_resource type="Script" uid="uid://c8db5yht5bm7i" path="res://assets/virus_desktop_pet/src/VirusController.cs" id="1_ropox"]
 [ext_resource type="Script" uid="uid://juo1dit6kysk" path="res://assets/common/src/IsometricRemoteTransform.cs" id="2_d2qcn"]
 [ext_resource type="Texture2D" uid="uid://c5oewdpyjpmw7" path="res://assets/multitask_minigame/sprites/TEMP_virus_pout.png" id="2_n5fou"]
 [ext_resource type="Texture2D" uid="uid://bf6anknlgwk7o" path="res://icon.svg" id="4_ropox"]

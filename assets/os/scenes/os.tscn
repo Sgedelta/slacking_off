@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://4wgmlxikw7nj"]
 
-[ext_resource type="Texture2D" uid="uid://dmb4tioq3d274" path="res://placeholder/assets/temp_os_background.png" id="1_5kdta"]
 [ext_resource type="Script" uid="uid://yvck2hoqximt" path="res://assets/os/src/OS.cs" id="1_75vq1"]
 [ext_resource type="Theme" uid="uid://c1ut0cwpqg1te" path="res://assets/os/themes/os_main.tres" id="2_iw0mt"]
 [ext_resource type="PackedScene" uid="uid://b4ctldb4y5740" path="res://assets/os/scenes/app_window.tscn" id="2_iwr4k"]
@@ -60,6 +59,15 @@ FixedSizeAddition = Vector2(0, 10)
 RelativePositionOffset = Vector2(0.5, 0)
 metadata/_custom_type_script = "uid://f3gudbaajk1f"
 
+[sub_resource type="Gradient" id="Gradient_g7ru2"]
+offsets = PackedFloat32Array(0.53333336)
+colors = PackedColorArray(0.20784314, 0.49411765, 0.49019608, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vim8i"]
+gradient = SubResource("Gradient_g7ru2")
+width = 1920
+height = 1440
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jpj47"]
 size = Vector2(1920, 20)
 
@@ -76,16 +84,11 @@ size = Vector2(1920, 100)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_voj06"]
 size = Vector2(1820, 1240)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_58swy"]
-bg_color = Color(0.033853274, 0.03385329, 0.033853233, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_voj06"]
-bg_color = Color(0.22911215, 0.22911215, 0.22911215, 1)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c1yya"]
 size = Vector2(160, 160)
 
 [node name="OS" type="Control" unique_id=522039191]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -138,7 +141,7 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 mouse_filter = 0
-texture = ExtResource("1_5kdta")
+texture = SubResource("GradientTexture2D_vim8i")
 
 [node name="BoundsIsometricParent" type="Node2D" parent="Wallpaper" unique_id=1258930853]
 rotation = -0.7853982
@@ -186,7 +189,7 @@ WeAreCartesian = false
 UpdateRotation = true
 UpdateScale = true
 
-[node name="DesktopIcons" type="VFlowContainer" parent="." unique_id=579508690]
+[node name="DesktopIcons" type="FlowContainer" parent="." unique_id=1429351260]
 custom_minimum_size = Vector2(1800, 1300)
 layout_mode = 0
 offset_left = 20.0
@@ -196,26 +199,41 @@ offset_bottom = 1320.0
 theme = ExtResource("2_iw0mt")
 
 [node name="OpenWorkButton" type="Button" parent="DesktopIcons" unique_id=2069685663]
+texture_filter = 1
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
+theme = ExtResource("2_iw0mt")
 theme_override_font_sizes/font_size = 32
-theme_override_styles/normal = SubResource("StyleBoxFlat_58swy")
-text = "Work"
 autowrap_mode = 2
+
+[node name="Label" type="Label" parent="DesktopIcons/OpenWorkButton" unique_id=1283008179]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+theme = ExtResource("2_iw0mt")
+theme_type_variation = &"DesktopText"
+text = "Work"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="GamesFolderPanel" type="Panel" parent="DesktopIcons" unique_id=19844098]
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_voj06")
+theme = ExtResource("2_iw0mt")
+theme_type_variation = &"GameFolder"
 
 [node name="Label" type="Label" parent="DesktopIcons/GamesFolderPanel" unique_id=1251355910]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
+anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 36
+theme = ExtResource("2_iw0mt")
+theme_type_variation = &"DesktopText"
 text = "Games"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -228,6 +246,7 @@ script = ExtResource("15_g7ru2")
 shape = SubResource("RectangleShape2D_c1yya")
 
 [node name="TaskBarPanelContainer" type="PanelContainer" parent="." unique_id=2018828979]
+texture_filter = 1
 custom_minimum_size = Vector2(1920, 100)
 layout_mode = 0
 offset_top = 1340.0
@@ -240,7 +259,9 @@ theme = ExtResource("2_iw0mt")
 layout_mode = 2
 theme = ExtResource("2_iw0mt")
 theme_override_constants/margin_left = 250
+theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 250
+theme_override_constants/margin_bottom = 5
 
 [node name="TaskBarAlign" type="HBoxContainer" parent="TaskBarPanelContainer/TaskBarMargins" unique_id=66839328]
 unique_name_in_owner = true

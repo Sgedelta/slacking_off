@@ -1,10 +1,14 @@
 [gd_resource type="StyleBoxTexture" format=3 uid="uid://cv35oslvjvq2u"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_0atab"]
+[ext_resource type="Texture2D" uid="uid://c75l6t8qh8rs6" path="res://assets/os/sprites/OS_texture_light-dark_placeholder.png" id="1_0atab"]
 
 [resource]
-texture = SubResource("PlaceholderTexture2D_0atab")
+texture = ExtResource("1_0atab")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
 expand_margin_left = 10.0
-expand_margin_top = 25.0
+expand_margin_top = 40.0
 expand_margin_right = 10.0
 expand_margin_bottom = 10.0

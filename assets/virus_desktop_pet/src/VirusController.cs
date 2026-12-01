@@ -27,7 +27,7 @@ public partial class VirusController : Node2D
 	public const float MAX_ENERGY = 100;
 	public const float MAX_COMPOSURE = 100;
 	public const float MAX_2D_SPEED = 1250;
-	public const float STAND_SPEED = 5; // can stand up when moving slower than this speed
+	public const float STAND_SPEED = 2; // can stand up when moving slower than this speed
 
 	public readonly Vector4 WANDER_BOUNDS = new Vector4(100, 100, 1820, 1340);
 	public const float WANDER_ARRIVED_DIST = 150;
@@ -211,11 +211,14 @@ public partial class VirusController : Node2D
 
 				case VirusState.THROWN:
 
-					if(RB.LinearVelocity.LengthSquared() < STAND_SPEED * STAND_SPEED)
-					{
-						State = VirusState.WANDER; //for now, go back to wandering
-					}
-					break;
+                    stateChange = CheckStateChange(State);
+
+                    if (stateChange.Item1)
+                    {
+                        State = stateChange.Item2;
+                    }
+
+                    break;
 
 				case VirusState.SEEK_GAME:
 
@@ -242,6 +245,9 @@ public partial class VirusController : Node2D
                     break;
 
 				case VirusState.ASLEEP:
+
+					// try to not move
+                    RB.ApplyCentralImpulse(GetImpulseToAchieveVel(Vector2.Zero));
 
                     stateChange = CheckStateChange(State);
 
@@ -303,7 +309,7 @@ public partial class VirusController : Node2D
 		{
 			case VirusState.WANDER:
 				float leaveWanderTimeRoll = _rng.Randf();
-				if(leaveWanderTimeRoll <= ChanceLeaveWanderByTime.Sample(_timeInState))
+				if(!_grabbed && leaveWanderTimeRoll <= ChanceLeaveWanderByTime.Sample(_timeInState))
 				{
 					if(_rng.RandfRange(0, Energy) > _rng.RandfRange(0, MAX_ENERGY - Energy))
 					{
@@ -318,7 +324,7 @@ public partial class VirusController : Node2D
 
 			case VirusState.ASLEEP:
 				// TODO: Make more developed! for now just sleeps for 10 seconds..
-				if(_timeInState > 10.0f)
+				if(_timeInState > 4.0f)
 				{
 					newState = VirusState.WANDER;
 				}
@@ -333,12 +339,21 @@ public partial class VirusController : Node2D
 				}
 				break;
 
-		}
+			case VirusState.THROWN:
+
+                if (RB.LinearVelocity.LengthSquared() < STAND_SPEED * STAND_SPEED)
+                {
+					newState = VirusState.WANDER;
+                }
+
+				break;
+
+        }
 
 		// reset time in state
         if (newState != oldState)
 		{
-			_timeInState = 0;
+			_timeInState = 0; // TODO: update here or where State is actually set? 
 			return (true, newState);
 		}
 
@@ -358,6 +373,7 @@ public partial class VirusController : Node2D
 		{
 			// reset related vars for internal behavior
 			State = VirusState.THROWN;
+			_timeInState = 0;
 		}
 	}
 
@@ -374,6 +390,7 @@ public partial class VirusController : Node2D
         RB.AngularDamp = _ungrabbedDamp;
 		_displayOffsetParent.Position -= GrabbedVisualOffset;
 		State = VirusState.THROWN;
+		_timeInState = 0;
     }
 
 	public void SetTargetLocation(Vector2 globalLoc, bool isCartesian)

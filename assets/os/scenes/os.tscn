@@ -14,6 +14,7 @@
 [ext_resource type="PhysicsMaterial" uid="uid://dkrakvhlilkf1" path="res://assets/os/resources/os_walls.tres" id="9_uunjw"]
 [ext_resource type="PhysicsMaterial" uid="uid://bbva8bpgnhrui" path="res://assets/os/resources/os_floor.tres" id="11_1x7og"]
 [ext_resource type="Script" uid="uid://juo1dit6kysk" path="res://assets/common/src/IsometricRemoteTransform.cs" id="12_c4ams"]
+[ext_resource type="Script" uid="uid://bowv1y33yb5uy" path="res://assets/os/src/GameFolderArea.cs" id="15_g7ru2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cx3vu"]
 size = Vector2(2000, 1500)
@@ -77,6 +78,12 @@ size = Vector2(1820, 1240)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_58swy"]
 bg_color = Color(0.033853274, 0.03385329, 0.033853233, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_voj06"]
+bg_color = Color(0.22911215, 0.22911215, 0.22911215, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c1yya"]
+size = Vector2(160, 160)
+
 [node name="OS" type="Control" unique_id=522039191]
 layout_mode = 3
 anchors_preset = 15
@@ -117,7 +124,7 @@ position = Vector2(1147, 273)
 [node name="VirusDisplay" parent="Virus/DisplayRotateSkewParent" parent_id_path=PackedInt32Array(1382910841, 391100540) index="0" unique_id=2021818151]
 position = Vector2(874, 710)
 
-[node name="ControlMarker" parent="Virus/DisplayRotateSkewParent/VirusDisplay" index="3" unique_id=932261635]
+[node name="ControlMarker" parent="Virus/DisplayRotateSkewParent/VirusDisplay" index="4" unique_id=932261635]
 position = Vector2(874, 653)
 
 [node name="ControlBoundsSetter" type="Node" parent="." unique_id=838917849]
@@ -133,7 +140,7 @@ texture = ExtResource("1_5kdta")
 
 [node name="BoundsIsometricParent" type="Node2D" parent="Wallpaper" unique_id=1258930853]
 rotation = -0.7853982
-scale = Vector2(0.7071067, 1.4142134)
+scale = Vector2(0.70710677, 1.4142135)
 
 [node name="VirusScreenBounds" type="StaticBody2D" parent="Wallpaper/BoundsIsometricParent" unique_id=1607566652]
 physics_material_override = ExtResource("9_uunjw")
@@ -201,6 +208,30 @@ theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_58swy")
 text = "Play Game"
 autowrap_mode = 2
+
+[node name="GamesFolderPanel" type="Panel" parent="DesktopIcons" unique_id=19844098]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_voj06")
+
+[node name="Label" type="Label" parent="DesktopIcons/GamesFolderPanel" unique_id=1251355910]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 36
+text = "Games"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="DesktopIcons/GamesFolderPanel" unique_id=996266048 groups=["GameLocation"]]
+position = Vector2(64, 64)
+script = ExtResource("15_g7ru2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DesktopIcons/GamesFolderPanel/Area2D" unique_id=2101879894]
+shape = SubResource("RectangleShape2D_c1yya")
 
 [node name="TaskBarPanelContainer" type="PanelContainer" parent="." unique_id=2018828979]
 custom_minimum_size = Vector2(1920, 100)

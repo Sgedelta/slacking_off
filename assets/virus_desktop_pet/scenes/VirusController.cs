@@ -1,4 +1,5 @@
 using Godot;
+using Godot.Collections;
 
 namespace SlackingOff;
 
@@ -6,6 +7,7 @@ public partial class VirusController : Node2D
 {
 	// === Signals === (PascalCaseEventHandler())
 	[Signal] public delegate void RequestGameEventHandler();
+	[Signal] public delegate void RequestSeekToGameFolderEventHandler();
 
 	// === Enums === (PascalCase, members CONSTANT_CASE)
 
@@ -60,6 +62,11 @@ public partial class VirusController : Node2D
 	{
 		get;
 		private set;
+	} = VirusState.SEEK_GAME;
+
+	public Vector2 DisplayGlobalPos
+	{
+		get { return _display.GlobalPosition; } 
 	}
 
 	// === Private Vars === (_underscoredCamelCase)
@@ -81,12 +88,17 @@ public partial class VirusController : Node2D
 	private TextureProgressBar _energyDisplay;
 	private TextureProgressBar _composureDisplay;
 	private bool _clickedOnRB = false;
-	private Vector2 _wanderLoc = Vector2.Zero;
-	private Vector2 _wanderSpeed = new Vector2(200.0f, 400.0f);
-	
-	// === Godot Methods ===
-	
-	public VirusController()
+	private Vector2 _targetLocation = Vector2.Zero;
+	private float _wanderSpeed = 250.0f;
+
+	private Array<Area2D> _enteredGameFolders;
+	private Timer _gameStartTimer;
+	private Timer _retargetTimer;
+    private Vector2 _wanderSpeed = new Vector2(200.0f, 400.0f);
+
+    // === Godot Methods ===
+
+    public VirusController()
 	{
 		//runs when the object is created in memory, Parent -> Child
 		_rng = new RandomNumberGenerator();
@@ -138,7 +150,16 @@ public partial class VirusController : Node2D
 		_composureDisplay = GetNode<TextureProgressBar>("%ComposureBar");
 		_composureDisplay.Value = _composure;
 
-	}
+		_enteredGameFolders = new();
+		_gameStartTimer = GetNode<Timer>("%GameStartTimer");
+		_gameStartTimer.Timeout += () =>
+		{
+			EmitSignal(SignalName.RequestGame);
+		};
+
+		_retargetTimer = GetNode<Timer>("%RetargetTimer");
+
+    }
 	
 	// Prefer using PhysicsProcess over Process
 	public override void _PhysicsProcess(double delta)
@@ -157,9 +178,9 @@ public partial class VirusController : Node2D
 			switch (State)
 			{
 				case VirusState.WANDER:
-					if(RB.GlobalPosition.DistanceSquaredTo(_wanderLoc) <= WANDER_ARRIVED_DIST * WANDER_ARRIVED_DIST)
+					if(RB.GlobalPosition.DistanceSquaredTo(_targetLocation) <= WANDER_ARRIVED_DIST * WANDER_ARRIVED_DIST)
 					{
-						_wanderLoc = GetGlobalWanderLoc();
+                        SetTargetLocation(GetGlobalWanderLoc(), true);
                     }
 					else
 					{
@@ -177,6 +198,24 @@ public partial class VirusController : Node2D
 						State = VirusState.WANDER; //for now, go back to wandering
 					}
 					break;
+
+				case VirusState.SEEK_GAME:
+
+					if(IsInstanceValid(_retargetTimer) && _retargetTimer.IsStopped())
+					{
+						_retargetTimer.Start();
+                        // find the nearest folder and seek it
+                        EmitSignal(SignalName.RequestSeekToGameFolder);
+                    }
+
+					if (_enteredGameFolders.Count != 0)
+					{
+						// start a game if we are in a folder
+					}
+
+                    RB.ApplyCentralImpulse(GetImpulseToAchieveVel((_targetLocation - RB.GlobalPosition).Normalized() * _wanderSpeed));
+
+                    break;
 			}
 
 
@@ -252,6 +291,18 @@ public partial class VirusController : Node2D
 		State = VirusState.THROWN;
     }
 
+	public void SetTargetLocation(Vector2 globalLoc, bool isCartesian)
+	{
+		if (isCartesian)
+		{
+			_targetLocation = globalLoc;
+		}
+		else
+		{
+			_targetLocation = CartIsoConverter.IsometricPosToCartesian(globalLoc, _isoRemote.AspectRatio);
+		}
+	}
+
 	private Vector2 GetImpulseToAchieveVel(Vector2 targetVelocity)
 	{
 		Vector2 dir = targetVelocity - RB.LinearVelocity;
@@ -300,5 +351,38 @@ public partial class VirusController : Node2D
 
         return WanderRegion.ToGlobal(localPoint);
     }
+
+
+	private void RegisterEnteredGamesFolder(Area2D other)
+	{
+		if(other is GameFolderArea folder)
+		{
+			if (!_enteredGameFolders.Contains(folder))
+			{
+				// check before adding 
+				if (_enteredGameFolders.Count == 0)
+				{
+					_gameStartTimer.Start();
+				}
+				_enteredGameFolders.Add(folder);
+			}
+		}
+	}
+
+	private void RegisterExitedGamesFolder(Area2D other)
+	{
+		if (other is GameFolderArea folder)
+		{
+			if (_enteredGameFolders.Contains(folder))
+			{
+				_enteredGameFolders.Remove(folder);
+				// check after adding
+                if (_enteredGameFolders.Count == 0)
+                {
+                    _gameStartTimer.Stop();
+                }
+            }
+		}
+	}
 
 }

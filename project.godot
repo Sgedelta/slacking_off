@@ -30,6 +30,10 @@ window/stretch/aspect="expand"
 
 project/assembly_name="SlackingOff"
 
+[filesystem]
+
+import/blender/enabled=false
+
 [input]
 
 rotate_ccw={

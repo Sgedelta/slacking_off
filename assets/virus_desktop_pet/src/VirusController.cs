@@ -3,6 +3,7 @@ using Godot.Collections;
 
 namespace SlackingOff;
 
+[GlobalClass]
 public partial class VirusController : Node2D
 {
 	// === Signals === (PascalCaseEventHandler())
@@ -93,14 +94,11 @@ public partial class VirusController : Node2D
 	private TextureProgressBar _composureDisplay;
 	private bool _clickedOnRB = false;
 	private Vector2 _targetLocation = Vector2.Zero;
-	private float _wanderSpeed = 250.0f;
 
 	private Array<Area2D> _enteredGameFolders;
 	private Timer _gameStartTimer;
 	private Timer _retargetTimer;
     private Vector2 _wanderSpeed = new Vector2(200.0f, 400.0f);
-
-    public VirusController()
 
 	private float _timeInState;
 	private bool _startedGameRecently = false;
@@ -152,7 +150,7 @@ public partial class VirusController : Node2D
 
 		_statDisplay = GetNode<Control>("%VirusStatDisplay");
 
-		_wanderLoc = GetGlobalWanderLoc();
+        _targetLocation = GetGlobalWanderLoc();
 
         _energyDisplay = GetNode<TextureProgressBar>("%EnergyBar");
 		_energyDisplay.Value = _energy;
@@ -204,7 +202,7 @@ public partial class VirusController : Node2D
                     }
 					else
 					{
-						RB.ApplyCentralImpulse(GetImpulseToAchieveVel((_wanderLoc - RB.GlobalPosition).Normalized() * Mathf.Lerp(_wanderSpeed.X, _wanderSpeed.Y, _energy/MAX_ENERGY)));
+						RB.ApplyCentralImpulse(GetImpulseToAchieveVel((_targetLocation - RB.GlobalPosition).Normalized() * Mathf.Lerp(_wanderSpeed.X, _wanderSpeed.Y, _energy/MAX_ENERGY)));
 
                     }
 

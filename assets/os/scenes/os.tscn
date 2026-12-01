@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://d3mnrpx4ssogk" path="res://assets/os/src/keep_body_in_area.gd" id="6_rla8u"]
 [ext_resource type="Script" uid="uid://f3gudbaajk1f" path="res://assets/os/resources/ControlToCollisionShapeRelater.cs" id="7_jpj47"]
 [ext_resource type="PackedScene" uid="uid://chwvq4sr57jms" path="res://assets/virus_desktop_pet/scenes/virus_desktop_pet.tscn" id="8_g7ru2"]
+[ext_resource type="Curve" uid="uid://btmwuder2xyt7" path="res://assets/virus_desktop_pet/resources/virus_leave_wander_by_time_curve.tres" id="8_vim8i"]
 [ext_resource type="PhysicsMaterial" uid="uid://dkrakvhlilkf1" path="res://assets/os/resources/os_walls.tres" id="9_uunjw"]
 [ext_resource type="PhysicsMaterial" uid="uid://bbva8bpgnhrui" path="res://assets/os/resources/os_floor.tres" id="11_1x7og"]
 [ext_resource type="Script" uid="uid://juo1dit6kysk" path="res://assets/common/src/IsometricRemoteTransform.cs" id="12_c4ams"]
@@ -116,6 +117,7 @@ debug_color = Color(0.68, 0.49866667, 0, 0.2)
 [node name="Virus" parent="." unique_id=1382910841 node_paths=PackedStringArray("WanderRegion") instance=ExtResource("8_g7ru2")]
 unique_name_in_owner = true
 z_index = 10
+ChanceLeaveWanderByTime = ExtResource("8_vim8i")
 WanderRegion = NodePath("../Wallpaper/BoundsIsometricParent/VirusWanderShape")
 
 [node name="VirusPhysics" parent="Virus" index="0" unique_id=53479875]
@@ -201,14 +203,6 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_58swy")
 text = "Work"
 autowrap_mode = 2
 
-[node name="OpenWorkButton2" type="Button" parent="DesktopIcons" unique_id=1882404155]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-theme_override_styles/normal = SubResource("StyleBoxFlat_58swy")
-text = "Play Game"
-autowrap_mode = 2
-
 [node name="GamesFolderPanel" type="Panel" parent="DesktopIcons" unique_id=19844098]
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
@@ -262,6 +256,5 @@ offset_bottom = 40.0
 [connection signal="body_exited" from="VirusSafeCheckArea" to="VirusSafeCheckArea" method="_on_body_exited"]
 [connection signal="body_exited" from="Wallpaper/BoundsIsometricParent/IsometricSafeArea" to="Wallpaper/BoundsIsometricParent/IsometricSafeArea" method="_on_body_exited"]
 [connection signal="pressed" from="DesktopIcons/OpenWorkButton" to="." method="StartApp" binds= [1]]
-[connection signal="pressed" from="DesktopIcons/OpenWorkButton2" to="." method="StartApp" binds= [2]]
 
 [editable path="Virus"]

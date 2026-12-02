@@ -53,6 +53,8 @@ func change_clip(sound_name : SoundNames, clip_name : String):
 	if sound_players.has(sound_name):
 		var clip_player = sound_players[sound_name]
 		if clip_player.stream is AudioStreamInteractive:
+			if clip_player.get_stream_playback() == null or clip_player.playing == false:
+				clip_player.play()
 			clip_player.get_stream_playback().switch_to_clip_by_name(clip_name)
 			pass
 	else:

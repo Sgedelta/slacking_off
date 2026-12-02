@@ -216,7 +216,8 @@ func set_arrival_stage(stage: int, time_left: float = 0.0) -> void:
 	var footsteps : AudioStreamPlayer = sound_controller.sound_players[SoundController.SoundNames.BOS_FOOTSTEPS]
 	match stage:
 		0:
-			_footsteps_tween.kill()
+			if is_instance_valid(_footsteps_tween) and _footsteps_tween.is_running():
+				_footsteps_tween.kill()
 			sound_controller.fade_stop(SoundController.SoundNames.BGM)
 			sound_controller.fade_stop(SoundController.SoundNames.BOS_BGM_KEYS)
 			sound_controller.stop_sound(SoundController.SoundNames.BOS_FOOTSTEPS)

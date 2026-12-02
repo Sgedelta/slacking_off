@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cfsisisu6rp03" path="res://placeholder/office_mockup/office_mockup_amg_v07.glb" id="1_nxxpr"]
 [ext_resource type="Script" uid="uid://d02x7x5aruihm" path="res://assets/common/src/GameRunner.cs" id="1_obtmh"]
-[ext_resource type="PackedScene" uid="uid://0ymnqtfnb2kw" path="res://assets/camera_controller/scenes/camera_controller.tscn" id="1_qef7s"]
+[ext_resource type="PackedScene" uid="uid://kgk53qtqxb6y" path="res://assets/camera_controller/scenes/camera_controller.tscn" id="1_qef7s"]
 [ext_resource type="Script" uid="uid://d8ynwqhlw7ck" path="res://assets/common/src/viewport_input_forwarder.gd" id="4_415xo"]
 [ext_resource type="PackedScene" uid="uid://4wgmlxikw7nj" path="res://assets/os/scenes/os.tscn" id="4_t7vyw"]
 [ext_resource type="Material" uid="uid://cybnnob5qvy3" path="res://assets/os/shaders/os_post_process.tres" id="5_ciu17"]
@@ -46,21 +46,21 @@ size = Vector2(0.5, 0.375)
 [sub_resource type="BoxShape3D" id="BoxShape3D_27m30"]
 size = Vector3(1.795, 1.145, 0.266)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_hi2mg"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_rkaly"]
 viewport_path = NodePath("DisplayVP")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bc6ik"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hi2mg"]
 resource_local_to_scene = true
 transparency = 1
-albedo_texture = SubResource("ViewportTexture_hi2mg")
+albedo_texture = SubResource("ViewportTexture_rkaly")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_q01ht"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_bc6ik"]
 viewport_path = NodePath("InputVP")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1q8jr"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q01ht"]
 resource_local_to_scene = true
 transparency = 1
-albedo_texture = SubResource("ViewportTexture_q01ht")
+albedo_texture = SubResource("ViewportTexture_bc6ik")
 
 [sub_resource type="Animation" id="Animation_obtmh"]
 length = 0.001
@@ -158,7 +158,7 @@ _data = {
 &"computer_fullscreen": SubResource("Animation_415xo")
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_ipvkd"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1q8jr"]
 resource_local_to_scene = true
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xdoln"]
@@ -176,7 +176,7 @@ xfade_time = 0.5
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_rkaly"]
 xfade_time = 0.5
 
-[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_762rd"]
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_ipvkd"]
 resource_local_to_scene = true
 states/boss_game_view/node = SubResource("AnimationNodeAnimation_xdoln")
 states/boss_game_view/position = Vector2(380, 206)
@@ -299,11 +299,11 @@ transform = Transform3D(0.64328724, 0, 0.7656249, 0, 1, 0, -0.7656249, 0, 0.6432
 
 [node name="DisplayDisplay" parent="BossMinigame" index="0" unique_id=1575522020]
 transform = Transform3D(0.9992248, 0, 0.039378703, 0, 1, 0, -0.039378703, 0, 0.9992248, 1.2928083, 0.73718154, 0.53974843)
-material_override = SubResource("StandardMaterial3D_bc6ik")
+material_override = SubResource("StandardMaterial3D_hi2mg")
 
 [node name="InputDisplay" parent="BossMinigame" index="1" unique_id=417598052]
 transform = Transform3D(0.8473481, 0, 0.53103817, 0, 1, 0, -0.53103817, 0, 0.8473481, 0.5004283, 0, 0.97225577)
-material_override = SubResource("StandardMaterial3D_1q8jr")
+material_override = SubResource("StandardMaterial3D_q01ht")
 
 [node name="InputVP" parent="BossMinigame" index="2" unique_id=1013181145]
 handle_input_locally = false
@@ -450,10 +450,10 @@ fov = 40.0
 
 [node name="AnimationPlayer" parent="CameraController" index="0" unique_id=189778225]
 libraries/ = SubResource("AnimationLibrary_obtmh")
-libraries/Camera_Positions = SubResource("AnimationLibrary_ipvkd")
+libraries/Camera_Positions = SubResource("AnimationLibrary_1q8jr")
 
 [node name="AnimationTree" parent="CameraController" index="1" unique_id=508477386]
-tree_root = SubResource("AnimationNodeStateMachine_762rd")
+tree_root = SubResource("AnimationNodeStateMachine_ipvkd")
 advance_expression_base_node = NodePath("..")
 
 [node name="TestingPauseController" parent="." unique_id=860818370 instance=ExtResource("7_t7vyw")]

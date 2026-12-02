@@ -1,11 +1,14 @@
 using Godot;
+using Godot.Collections;
 
 namespace SlackingOff;
 
+[GlobalClass]
 public partial class VirusController : Node2D
 {
 	// === Signals === (PascalCaseEventHandler())
 	[Signal] public delegate void RequestGameEventHandler();
+	[Signal] public delegate void RequestSeekToGameFolderEventHandler();
 
 	// === Enums === (PascalCase, members CONSTANT_CASE)
 
@@ -24,12 +27,16 @@ public partial class VirusController : Node2D
 	public const float MAX_ENERGY = 100;
 	public const float MAX_COMPOSURE = 100;
 	public const float MAX_2D_SPEED = 1250;
-	public const float STAND_SPEED = 5; // can stand up when moving slower than this speed
+	public const float STAND_SPEED = 2; // can stand up when moving slower than this speed
 
 	public readonly Vector4 WANDER_BOUNDS = new Vector4(100, 100, 1820, 1340);
 	public const float WANDER_ARRIVED_DIST = 150;
 
 	// === Exported Vars === (PascalCase)
+	/// <summary>
+	/// the chance (per second) that the virus will request starting a new game. Divide 1 by this to estimate the amount of time it will take for the virus to request a game when it is able to.
+	/// </summary>
+	[Export] Curve ChanceLeaveWanderByTime;
 	[Export] Vector2 GrabbedVisualOffset = new Vector2(0, -75);
 	[Export] float MinWanderTimeBeforeOpenRequest = 1.0f; //Min time between games
 	[Export] CollisionShape2D WanderRegion;
@@ -60,6 +67,11 @@ public partial class VirusController : Node2D
 	{
 		get;
 		private set;
+	} = VirusState.WANDER;
+
+	public Vector2 DisplayGlobalPos
+	{
+		get { return _display.GlobalPosition; } 
 	}
 
 	// === Private Vars === (_underscoredCamelCase)
@@ -81,8 +93,15 @@ public partial class VirusController : Node2D
 	private TextureProgressBar _energyDisplay;
 	private TextureProgressBar _composureDisplay;
 	private bool _clickedOnRB = false;
-	private Vector2 _wanderLoc = Vector2.Zero;
-	private Vector2 _wanderSpeed = new Vector2(200.0f, 400.0f);
+	private Vector2 _targetLocation = Vector2.Zero;
+
+	private Array<Area2D> _enteredGameFolders;
+	private Timer _gameStartTimer;
+	private Timer _retargetTimer;
+    private Vector2 _wanderSpeed = new Vector2(200.0f, 400.0f);
+
+	private float _timeInState;
+	private bool _startedGameRecently = false;
 	
 	// === Godot Methods ===
 	
@@ -131,14 +150,24 @@ public partial class VirusController : Node2D
 
 		_statDisplay = GetNode<Control>("%VirusStatDisplay");
 
-		_wanderLoc = GetGlobalWanderLoc();
+        _targetLocation = GetGlobalWanderLoc();
 
         _energyDisplay = GetNode<TextureProgressBar>("%EnergyBar");
 		_energyDisplay.Value = _energy;
 		_composureDisplay = GetNode<TextureProgressBar>("%ComposureBar");
 		_composureDisplay.Value = _composure;
 
-	}
+		_enteredGameFolders = new();
+		_gameStartTimer = GetNode<Timer>("%GameStartTimer");
+		_gameStartTimer.Timeout += () =>
+		{
+			EmitSignal(SignalName.RequestGame);
+			_startedGameRecently = true;
+		};
+
+		_retargetTimer = GetNode<Timer>("%RetargetTimer");
+
+    }
 	
 	// Prefer using PhysicsProcess over Process
 	public override void _PhysicsProcess(double delta)
@@ -153,17 +182,27 @@ public partial class VirusController : Node2D
 		}
 		else if (!RB.Freeze)
 		{
-			
+			(bool, VirusState) stateChange; //not checking here, as we don't want to roll every frame in some states (wander)
+			_timeInState += dt;	
 			switch (State)
 			{
 				case VirusState.WANDER:
-					if(RB.GlobalPosition.DistanceSquaredTo(_wanderLoc) <= WANDER_ARRIVED_DIST * WANDER_ARRIVED_DIST)
+					if(RB.GlobalPosition.DistanceSquaredTo(_targetLocation) <= WANDER_ARRIVED_DIST * WANDER_ARRIVED_DIST)
 					{
-						_wanderLoc = GetGlobalWanderLoc();
+						stateChange = CheckStateChange(State);
+						if (stateChange.Item1)
+						{
+							State = stateChange.Item2;
+						}
+						else
+						{
+                            SetTargetLocation(GetGlobalWanderLoc(), true);
+                        }
+
                     }
 					else
 					{
-						RB.ApplyCentralImpulse(GetImpulseToAchieveVel((_wanderLoc - RB.GlobalPosition).Normalized() * Mathf.Lerp(_wanderSpeed.X, _wanderSpeed.Y, _energy/MAX_ENERGY)));
+						RB.ApplyCentralImpulse(GetImpulseToAchieveVel((_targetLocation - RB.GlobalPosition).Normalized() * Mathf.Lerp(_wanderSpeed.X, _wanderSpeed.Y, _energy/MAX_ENERGY)));
 
                     }
 
@@ -172,11 +211,53 @@ public partial class VirusController : Node2D
 
 				case VirusState.THROWN:
 
-					if(RB.LinearVelocity.LengthSquared() < STAND_SPEED * STAND_SPEED)
+                    stateChange = CheckStateChange(State);
+
+                    if (stateChange.Item1)
+                    {
+                        State = stateChange.Item2;
+                    }
+
+                    break;
+
+				case VirusState.SEEK_GAME:
+
+					if (IsInstanceValid(_retargetTimer) && _retargetTimer.IsStopped())
 					{
-						State = VirusState.WANDER; //for now, go back to wandering
+						_retargetTimer.Start();
+						// find the nearest folder and seek it
+						EmitSignal(SignalName.RequestSeekToGameFolder);
 					}
-					break;
+
+					// opens games from timer of entering folder
+					stateChange = CheckStateChange(State);
+
+					if (stateChange.Item1)
+					{
+						State = stateChange.Item2;
+					}
+					else
+					{
+                        RB.ApplyCentralImpulse(GetImpulseToAchieveVel((_targetLocation - RB.GlobalPosition).Normalized() * _wanderSpeed));
+                    }
+
+
+                    break;
+
+				case VirusState.ASLEEP:
+
+					// try to not move
+                    RB.ApplyCentralImpulse(GetImpulseToAchieveVel(Vector2.Zero));
+
+                    stateChange = CheckStateChange(State);
+
+					if (stateChange.Item1)
+					{
+						State = stateChange.Item2;
+					}
+					// TODO: the actual stuff for "sleeping" animations, etc.
+
+                    break;
 			}
 
 
@@ -221,6 +302,64 @@ public partial class VirusController : Node2D
 
     // === Further Methods === (PascalCase, local variables camelCase)
 
+	public (bool, VirusState) CheckStateChange(VirusState oldState)
+	{
+		VirusState newState = oldState;
+		switch(State)
+		{
+			case VirusState.WANDER:
+				float leaveWanderTimeRoll = _rng.Randf();
+				if(!_grabbed && leaveWanderTimeRoll <= ChanceLeaveWanderByTime.Sample(_timeInState))
+				{
+					if(_rng.RandfRange(0, Energy) > _rng.RandfRange(0, MAX_ENERGY - Energy))
+					{
+						newState = VirusState.SEEK_GAME;
+					}
+					else
+					{
+						newState = VirusState.ASLEEP;
+					}
+				}
+				break;
+
+			case VirusState.ASLEEP:
+				// TODO: Make more developed! for now just sleeps for 10 seconds..
+				if(_timeInState > 4.0f)
+				{
+					newState = VirusState.WANDER;
+				}
+
+				break;
+
+			case VirusState.SEEK_GAME:
+				if (_startedGameRecently)
+				{
+					_startedGameRecently = false;
+					newState = VirusState.WANDER;
+				}
+				break;
+
+			case VirusState.THROWN:
+
+                if (RB.LinearVelocity.LengthSquared() < STAND_SPEED * STAND_SPEED)
+                {
+					newState = VirusState.WANDER;
+                }
+
+				break;
+
+        }
+
+		// reset time in state
+        if (newState != oldState)
+		{
+			_timeInState = 0; // TODO: update here or where State is actually set? 
+			return (true, newState);
+		}
+
+		return (false, newState);
+	}
+
     public void IntegrateRBForces(PhysicsDirectBodyState2D state)
     {
 
@@ -234,6 +373,7 @@ public partial class VirusController : Node2D
 		{
 			// reset related vars for internal behavior
 			State = VirusState.THROWN;
+			_timeInState = 0;
 		}
 	}
 
@@ -250,7 +390,20 @@ public partial class VirusController : Node2D
         RB.AngularDamp = _ungrabbedDamp;
 		_displayOffsetParent.Position -= GrabbedVisualOffset;
 		State = VirusState.THROWN;
+		_timeInState = 0;
     }
+
+	public void SetTargetLocation(Vector2 globalLoc, bool isCartesian)
+	{
+		if (isCartesian)
+		{
+			_targetLocation = globalLoc;
+		}
+		else
+		{
+			_targetLocation = CartIsoConverter.IsometricPosToCartesian(globalLoc, _isoRemote.AspectRatio);
+		}
+	}
 
 	private Vector2 GetImpulseToAchieveVel(Vector2 targetVelocity)
 	{
@@ -300,5 +453,38 @@ public partial class VirusController : Node2D
 
         return WanderRegion.ToGlobal(localPoint);
     }
+
+
+	private void RegisterEnteredGamesFolder(Area2D other)
+	{
+		if(other is GameFolderArea folder)
+		{
+			if (!_enteredGameFolders.Contains(folder))
+			{
+				// check before adding 
+				if (_enteredGameFolders.Count == 0)
+				{
+					_gameStartTimer.Start();
+				}
+				_enteredGameFolders.Add(folder);
+			}
+		}
+	}
+
+	private void RegisterExitedGamesFolder(Area2D other)
+	{
+		if (other is GameFolderArea folder)
+		{
+			if (_enteredGameFolders.Contains(folder))
+			{
+				_enteredGameFolders.Remove(folder);
+				// check after adding
+                if (_enteredGameFolders.Count == 0)
+                {
+                    _gameStartTimer.Stop();
+                }
+            }
+		}
+	}
 
 }

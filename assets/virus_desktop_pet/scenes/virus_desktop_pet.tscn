@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://chwvq4sr57jms"]
 
-[ext_resource type="Script" uid="uid://c8db5yht5bm7i" path="res://assets/virus_desktop_pet/scenes/VirusController.cs" id="1_ropox"]
+[ext_resource type="Script" uid="uid://c8db5yht5bm7i" path="res://assets/virus_desktop_pet/src/VirusController.cs" id="1_ropox"]
 [ext_resource type="Script" uid="uid://juo1dit6kysk" path="res://assets/common/src/IsometricRemoteTransform.cs" id="2_d2qcn"]
 [ext_resource type="Texture2D" uid="uid://c5oewdpyjpmw7" path="res://assets/multitask_minigame/sprites/TEMP_virus_pout.png" id="2_n5fou"]
 [ext_resource type="Texture2D" uid="uid://bf6anknlgwk7o" path="res://icon.svg" id="4_ropox"]
@@ -9,10 +9,13 @@
 bounce = 0.5
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_27m30"]
-radius = 100.0
+radius = 125.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_voj06"]
+size = Vector2(100, 150)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_cx3vu"]
-radius = 89.05
+radius = 78.160095
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3t6qf"]
 size = Vector2(140, 150)
@@ -54,8 +57,15 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 scale = Vector2(0.99999994, 0.99999994)
 
+[node name="VirusGamesDetectArea" type="Area2D" parent="DisplayRotateSkewParent/VirusDisplay" unique_id=1571465315]
+scale = Vector2(0.99999994, 0.99999994)
+input_pickable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DisplayRotateSkewParent/VirusDisplay/VirusGamesDetectArea" unique_id=79059654]
+shape = SubResource("RectangleShape2D_voj06")
+
 [node name="Sprite2D" type="Sprite2D" parent="DisplayRotateSkewParent/VirusDisplay" unique_id=1263461473]
-scale = Vector2(0.5, 0.5)
+scale = Vector2(0.47668174, 0.47668174)
 texture = ExtResource("2_n5fou")
 
 [node name="GrabTarget" type="Area2D" parent="DisplayRotateSkewParent/VirusDisplay" unique_id=1010241557]
@@ -63,11 +73,12 @@ unique_name_in_owner = true
 priority = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DisplayRotateSkewParent/VirusDisplay/GrabTarget" unique_id=167988941]
-position = Vector2(0, -47)
+position = Vector2(0, -51.000008)
 shape = SubResource("CircleShape2D_cx3vu")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="DisplayRotateSkewParent/VirusDisplay/GrabTarget" unique_id=1655758588]
-position = Vector2(0, 57)
+position = Vector2(0, 61)
+scale = Vector2(0.7877275, 0.863581)
 shape = SubResource("RectangleShape2D_3t6qf")
 
 [node name="ControlRemote" type="RemoteTransform2D" parent="DisplayRotateSkewParent/VirusDisplay" unique_id=770085048]
@@ -135,3 +146,16 @@ stretch_margin_bottom = 20
 texture_under = ExtResource("4_ropox")
 texture_progress = ExtResource("4_ropox")
 tint_under = Color(0.33, 0.33, 0.33, 1)
+
+[node name="GameStartTimer" type="Timer" parent="." unique_id=1482314181]
+unique_name_in_owner = true
+wait_time = 2.5
+one_shot = true
+
+[node name="RetargetTimer" type="Timer" parent="." unique_id=1790738853]
+unique_name_in_owner = true
+wait_time = 0.2
+one_shot = true
+
+[connection signal="area_entered" from="DisplayRotateSkewParent/VirusDisplay/VirusGamesDetectArea" to="." method="RegisterEnteredGamesFolder"]
+[connection signal="area_exited" from="DisplayRotateSkewParent/VirusDisplay/VirusGamesDetectArea" to="." method="RegisterExitedGamesFolder"]

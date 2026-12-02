@@ -1,0 +1,10 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://cstg3o02ax8ct"]
+
+[ext_resource type="Texture2D" uid="uid://blcu6yfogcrso" path="res://assets/os/sprites/OS_texture_dark-light_placeholder.png" id="1_mp8x3"]
+
+[resource]
+texture = ExtResource("1_mp8x3")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0

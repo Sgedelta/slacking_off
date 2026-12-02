@@ -1,41 +1,36 @@
 [gd_resource type="Theme" format=3 uid="uid://c1ut0cwpqg1te"]
 
-[ext_resource type="StyleBox" uid="uid://cocg4rc225oia" path="res://assets/os/themes/os_stylebox.tres" id="1_6bpjh"]
 [ext_resource type="StyleBox" uid="uid://cv35oslvjvq2u" path="res://assets/os/themes/window_border_box.tres" id="1_vj5ke"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_phxsl"]
-content_margin_left = 20.0
-content_margin_right = 20.0
-bg_color = Color(0.59053546, 0.71952015, 0.9978554, 0.38431373)
-border_width_left = 5
-border_width_top = 5
-border_color = Color(0.17390001, 0.19363998, 0.47, 0.7372549)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_58swy"]
-content_margin_left = 20.0
-content_margin_right = 20.0
-bg_color = Color(0.39000002, 0.48100004, 0.6, 0.6666667)
-border_width_left = 5
-border_width_top = 5
-border_color = Color(0.8, 0.8, 0.8, 0)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x28is"]
-content_margin_left = 20.0
-content_margin_right = 20.0
-bg_color = Color(0.266, 0.39619997, 0.7, 0.56078434)
-border_width_left = 5
-border_width_top = 5
-border_color = Color(0.8, 0.8, 0.8, 0)
+[ext_resource type="StyleBox" uid="uid://c1rfrolthmjfm" path="res://assets/os/themes/os_light_dark_box.tres" id="1_x28is"]
+[ext_resource type="StyleBox" uid="uid://cstg3o02ax8ct" path="res://assets/os/themes/os_dark_light_box.tres" id="2_c87fm"]
+[ext_resource type="StyleBox" uid="uid://dg6h47idpbona" path="res://assets/os/themes/os_dark_light_highlighted_box.tres" id="3_c87fm"]
 
 [resource]
+Button/colors/font_color = Color(0.3137255, 0.3137255, 0.3137255, 1)
+Button/colors/font_disabled_color = Color(0.105882354, 0.105882354, 0.105882354, 1)
+Button/colors/font_focus_color = Color(0.105882354, 0.105882354, 0.105882354, 1)
+Button/colors/font_hover_color = Color(0.105882354, 0.105882354, 0.105882354, 1)
+Button/colors/font_pressed_color = Color(0.105882354, 0.105882354, 0.105882354, 1)
+Button/styles/focus = ExtResource("2_c87fm")
+Button/styles/hover = ExtResource("2_c87fm")
+Button/styles/normal = ExtResource("1_x28is")
+Button/styles/pressed = ExtResource("3_c87fm")
+DesktopText/base_type = &"Label"
+DesktopText/colors/font_color = Color(0.98039216, 0.98039216, 0.98039216, 1)
+DesktopText/font_sizes/font_size = 28
+FlowContainer/constants/h_separation = 48
+FlowContainer/constants/v_separation = 64
+GameFolder/base_type = &"Panel"
+GameFolder/styles/panel = ExtResource("1_x28is")
 GridContainer/constants/h_separation = 32
 GridContainer/constants/v_separation = 32
-PanelContainer/styles/panel = ExtResource("1_6bpjh")
+PanelContainer/styles/panel = ExtResource("1_x28is")
 TaskbarButton/base_type = &"Button"
-TaskbarButton/styles/hover = SubResource("StyleBoxFlat_phxsl")
-TaskbarButton/styles/normal = SubResource("StyleBoxFlat_58swy")
-TaskbarButton/styles/pressed = SubResource("StyleBoxFlat_x28is")
-VFlowContainer/constants/h_separation = 32
-VFlowContainer/constants/v_separation = 32
+TaskbarButton/styles/focus = ExtResource("2_c87fm")
+TaskbarButton/styles/hover = ExtResource("2_c87fm")
+TaskbarButton/styles/normal = ExtResource("1_x28is")
+TaskbarButton/styles/pressed = ExtResource("3_c87fm")
+VFlowContainer/constants/h_separation = 48
+VFlowContainer/constants/v_separation = 64
 WindowBorderPanelContainer/base_type = &"PanelContainer"
 WindowBorderPanelContainer/styles/panel = ExtResource("1_vj5ke")

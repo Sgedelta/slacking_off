@@ -51,6 +51,8 @@ public partial class AppWindow : AspectRatioContainer
 	private Vector2 _last_click_start;
 	private Vector2 _last_click_size;
 	private Vector2 _last_click_window_pos;
+
+
 	
 	// === Godot Methods ===
 	
@@ -223,7 +225,7 @@ public partial class AppWindow : AspectRatioContainer
                 exit.Reparent(SubsceneController);
             }
             
-            exit.Position = new Vector2(1920, 20);
+            exit.Position = new Vector2(1900, 40);
         }
         else
         {

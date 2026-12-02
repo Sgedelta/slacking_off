@@ -58,6 +58,7 @@ public partial class OS : Control
 
 		_virus = GetNode<VirusController>("%Virus");
 		_virus.RequestGame += OnVirusRequestGame;
+		_virus.RequestSeekToGameFolder += () => { TellVirusWhereNearestGameFolderIs(_virus); };
 
 		AppOpenedOrClosed += (win, app, id, opened) => { UpdateVirusVisibility(); };
     }
@@ -258,5 +259,21 @@ public partial class OS : Control
         }
 	}
 
+    private void TellVirusWhereNearestGameFolderIs(VirusController v)
+    {
+		var GameLocationNodes = GetTree().GetNodesInGroup("GameLocation");
+
+		if (GameLocationNodes.Count == 0)
+		{
+			GD.PushWarning("Not setting virus ", v.Name, "'s target position because could not find a node in GameLocation group");
+			return;
+		}
+
+        v.SetTargetLocation(
+			(GameLocationNodes
+            .Where(n => n is Node2D).OrderBy(n => (n as Node2D).GlobalPosition.DistanceSquaredTo(v.DisplayGlobalPos))
+			.First() as Node2D).GlobalPosition
+			, false);
+    }
 
 }

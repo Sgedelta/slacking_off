@@ -15,6 +15,7 @@
 [ext_resource type="PhysicsMaterial" uid="uid://bbva8bpgnhrui" path="res://assets/os/resources/os_floor.tres" id="11_1x7og"]
 [ext_resource type="Script" uid="uid://juo1dit6kysk" path="res://assets/common/src/IsometricRemoteTransform.cs" id="12_c4ams"]
 [ext_resource type="Script" uid="uid://bowv1y33yb5uy" path="res://assets/os/src/GameFolderArea.cs" id="15_g7ru2"]
+[ext_resource type="PackedScene" uid="uid://bxinbyimhlp3j" path="res://assets/onboarding/scenes/pushy_parent.tscn" id="16_vim8i"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cx3vu"]
 size = Vector2(2000, 1500)
@@ -267,6 +268,9 @@ theme_override_constants/margin_bottom = 5
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("2_iw0mt")
+
+[node name="PushyParent" parent="TaskBarPanelContainer" unique_id=1776555179 instance=ExtResource("16_vim8i")]
+position = Vector2(1806, -108)
 
 [node name="WindowParent" type="Control" parent="." unique_id=1886261624]
 unique_name_in_owner = true

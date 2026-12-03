@@ -1,18 +1,20 @@
 [gd_scene format=3 uid="uid://bxinbyimhlp3j"]
 
+[ext_resource type="Script" uid="uid://j2nou6121cal" path="res://assets/onboarding/src/PushyText.cs" id="1_hli4b"]
 [ext_resource type="Texture2D" uid="uid://day2ibdbppyxu" path="res://assets/onboarding/sprites/clippy_PLACEHOLDER.png" id="1_ruadw"]
 
 [node name="PushyParent" type="Node2D" unique_id=1776555179]
 
 [node name="PushyText" type="Node2D" parent="." unique_id=270903985]
 position = Vector2(-82, -71)
+script = ExtResource("1_hli4b")
 
 [node name="PushyTextbox" type="Panel" parent="PushyText" unique_id=1815997828]
 anchors_preset = -1
 offset_left = -500.0
 offset_top = -250.0
 
-[node name="Label" type="Label" parent="PushyText/PushyTextbox" unique_id=889467064]
+[node name="Text" type="RichTextLabel" parent="PushyText/PushyTextbox" unique_id=430664554]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0

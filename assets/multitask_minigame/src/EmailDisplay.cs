@@ -43,13 +43,12 @@ public partial class EmailDisplay : Control
 		"Meeting Invite"
 	};
 
-	public static readonly Array<string> BAD_WORDS = new()
-	{
-		
-	};
+	// NOT static, populated in constructor. still do not edit!
+	public readonly Array<string> BAD_WORDS = new();
+	public const string BAD_WORD_FILE = "res://addons/profanity/en";
 
-	// alphabet, some vowels, common letters, center row of keyboard
-	private const string SMASH_POSSIBILITIES = "abcdefghijklmnopqrstuvwxyz" + "aeiouaeiuoaei" + "rstlnrslnrsln" + "asdfghjkl";
+    // alphabet, some vowels, common letters, center row of keyboard
+    private const string SMASH_POSSIBILITIES = "abcdefghijklmnopqrstuvwxyz" + "aeiouaeiuoaei" + "rstlnrslnrsln" + "asdfghjkl";
 	private const string PUNCTUATION = "??.....,,,,,,,";
 
 	private const float PUNCTUATION_CHANCE = .15f;
@@ -74,6 +73,23 @@ public partial class EmailDisplay : Control
 	public EmailDisplay()
 	{
 		//runs when the object is created in memory, Parent -> Child
+
+		// populate BAD_WORDS from addons/profanity -> LDNOOBW
+		var file = FileAccess.Open(BAD_WORD_FILE, FileAccess.ModeFlags.Read);
+		if (file == null)
+		{
+			GD.PrintErr("Failed to open file ", BAD_WORD_FILE);
+		}
+		else
+		{
+			string raw_content = file.GetAsText();
+			string[] content_lines = raw_content.Split("\n");
+			foreach(string line in content_lines)
+			{
+				BAD_WORDS.Add(line.Trim().Replace(" ", ""));
+			}
+
+		}
 	}
 	
 	public override void _Ready()
@@ -141,9 +157,10 @@ public partial class EmailDisplay : Control
 
 				foreach (string badWord in BAD_WORDS)
 				{
-					smash.ReplaceN(badWord, "abcde");
+					smash.ReplaceN(badWord, "asdf");
 				}
-				
+
+				email += smash;
 			}
 
 			if(_rng.Randf() <= PUNCTUATION_CHANCE)
@@ -186,7 +203,7 @@ public partial class EmailDisplay : Control
 			return;
 		}
 
-		string email = GenerateEmail(minCharCount, new Vector2I(5, 17));
+		string email = GenerateEmail(minCharCount, new Vector2I(3, 12));
 
 		_bgText.Text = email;
 		_filledText.Text = email;

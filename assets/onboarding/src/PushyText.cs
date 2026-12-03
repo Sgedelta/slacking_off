@@ -6,6 +6,7 @@ namespace SlackingOff;
 public partial class PushyText : Node2D
 {
 	// === Signals === (PascalCaseEventHandler())
+	[Signal] public delegate void FinishedTextDisplayEventHandler();
 
 	// === Enums === (PascalCase, members CONSTANT_CASE)
 
@@ -15,7 +16,7 @@ public partial class PushyText : Node2D
 
 	[Export] public bool DoTypingEffect = true;
 	[Export] public float CenteredTimePerCharacter = .075f;
-	[Export] public Vector2 TimePerCharacterVariance = new Vector2(-.025f, 0.25f);
+	[Export] public float TimePerCharacterVariance = .025f;
 
 	// === Public Vars === (PascalCase)
 
@@ -31,20 +32,49 @@ public partial class PushyText : Node2D
 	public PushyText()
 	{
 		//runs when the object is created in memory, Parent -> Child
-		_rng = new RandomNumberGenerator();
-
-		TextBox = GetNode<Panel>("PushyTextbox");
-		Text = GetNode<RichTextLabel>("PushyTextbox/Text");
+		_rng = new RandomNumberGenerator();	
 	}
 	
 	public override void _Ready()
 	{
-		//runs when the object and its children are ready, Child -> Parent
-	}
-	
-	// === Further Methods === (PascalCase, local variables camelCase)
+        //runs when the object and its children are ready, Child -> Parent
 
-	public void SetAllCharactersHidden()
+        TextBox = GetNode<Panel>("PushyTextbox");
+        Text = GetNode<RichTextLabel>("PushyTextbox/Text");
+
+        SetText("this is a test of the [b]SetText[/b] method! I hope it works");
+
+    }
+
+    // === Further Methods === (PascalCase, local variables camelCase)
+
+	public void SetText(string formattedText)
+	{
+        Text.Text = formattedText;
+		StartTypeEffect();
+		FastForwardTypewriter();
+    }
+
+	public void SetText(string formattedText, bool anim)
+	{
+		if(anim)
+		{
+			SetText(formattedText);
+		}
+		else
+		{
+			SetTextNoAnim(formattedText);
+		}
+	}
+
+
+    public void SetTextNoAnim(string formattedText)
+    {
+        Text.Text = formattedText;
+		Text.VisibleCharacters = -1;
+    }
+
+    public void SetAllCharactersHidden()
 	{
 		if (IsInstanceValid(_typewriterTween) && _typewriterTween.IsRunning())
 		{
@@ -61,13 +91,32 @@ public partial class PushyText : Node2D
         }
 		Text.VisibleCharacters = fromAmount;
 
+		string parsed = Text.GetParsedText();
+
 		_typewriterTween = CreateTween();
-		//foreach(int i in Text.R)
+		for(int i = 0; i < parsed.Length; i++) 
+		{
+				_typewriterTween.TweenCallback(Callable.From(() => { Text.VisibleCharacters += 1; }));
+				_typewriterTween.TweenInterval(
+					_rng.RandfRange( 
+						Mathf.Max(0, CenteredTimePerCharacter - TimePerCharacterVariance), 
+						CenteredTimePerCharacter + TimePerCharacterVariance
+						)
+					);
+		}
+		_typewriterTween.TweenCallback(Callable.From(() => { EmitSignal(SignalName.FinishedTextDisplay); }));
     }
 
-	public void SetTextNoAnim(string newText)
+	public void FastForwardTypewriter()
 	{
-		Text.Text = newText;
-	}
+		if (IsInstanceValid(_typewriterTween) && _typewriterTween.IsRunning())
+        {
+            _typewriterTween.Kill();
+        }
+
+		Text.VisibleCharacters = -1;
+        EmitSignal(SignalName.FinishedTextDisplay);
+    }
+
 
 }

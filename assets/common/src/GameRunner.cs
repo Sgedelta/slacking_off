@@ -21,6 +21,7 @@ public partial class GameRunner : Node
 		VIRUS_GAME_RUNNING = 1 << 0,
 		WORK_SCREEN_UP = 1 << 1,
 		BOSS_PRESENT = 1 << 2,
+		ONBOARDING_COMPLETE = 1 << 3,
 	}
 
 	public enum BossArrivalStage

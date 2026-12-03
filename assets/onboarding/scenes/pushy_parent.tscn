@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bxinbyimhlp3j"]
+
+[ext_resource type="Texture2D" uid="uid://day2ibdbppyxu" path="res://assets/onboarding/sprites/clippy_PLACEHOLDER.png" id="1_ruadw"]
+
+[node name="PushyParent" type="Node2D" unique_id=1776555179]
+
+[node name="PushyText" type="Node2D" parent="." unique_id=270903985]
+position = Vector2(-82, -71)
+
+[node name="PushyTextbox" type="Panel" parent="PushyText" unique_id=1815997828]
+anchors_preset = -1
+offset_left = -500.0
+offset_top = -250.0
+
+[node name="Label" type="Label" parent="PushyText/PushyTextbox" unique_id=889467064]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+text = "Hello! I'm Pushy"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1536437662]
+texture = ExtResource("1_ruadw")

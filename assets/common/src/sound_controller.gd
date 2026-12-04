@@ -74,3 +74,17 @@ func fade_stop(sound_name : SoundNames, duration : float = 4):
 		sound_players[sound_name].volume_db = start_volume
 	else:
 		push_warning("requested sound ", str(SoundNames.keys()[sound_name]), " but did not have that as key in sound_player dictionary ", sound_players)
+
+func bus_fade(index: int, target_db : float = -25, duration : float = 2):
+	var current_linear = db_to_linear(AudioServer.get_bus_volume_db(index))
+	var target_linear = db_to_linear(target_db)
+	
+	var fade_tween = create_tween()
+	fade_tween.tween_method(
+		func(val: float): AudioServer.set_bus_volume_db(index, linear_to_db(val)),
+		current_linear,
+		target_linear,
+		duration)
+		
+	await fade_tween.finished
+	pass

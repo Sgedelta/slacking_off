@@ -104,12 +104,12 @@ bus = &"SFX"
 
 [node name="VirusAppear" type="AudioStreamPlayer" parent="SoundController" unique_id=738296939]
 stream = ExtResource("9_qo8or")
-volume_db = -10.0
+volume_db = -2.0
 bus = &"SFX"
 
 [node name="VirusJump" type="AudioStreamPlayer" parent="SoundController" unique_id=1665642923]
 stream = ExtResource("10_kifsx")
-volume_db = -10.0
+volume_db = -2.0
 bus = &"SFX"
 
 [node name="WorkTaskVP" type="SubViewport" parent="." unique_id=690237770]

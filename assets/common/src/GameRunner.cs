@@ -168,8 +168,10 @@ public partial class GameRunner : Node
 		{
 			_bossGame.Call("stop_game", false, false);
 			_cameraController.GoToState(CameraController.CameraPositions.COMPUTER);
-			//WorkClosed(_TEMP_MTGameWindow, false);
-			ResetBossTimer();
+            AudioServer.SetBusVolumeDb(3, 0);
+			AudioServer.SetBusVolumeDb(4, 0);
+            //WorkClosed(_TEMP_MTGameWindow, false);
+            ResetBossTimer();
 		}
 		// or boss arrived
 		else if(!prev.HasFlag(GameState.BOSS_PRESENT) && curr.HasFlag(GameState.BOSS_PRESENT))
@@ -220,14 +222,10 @@ public partial class GameRunner : Node
 				{
 					win.Connect(AppWindow.SignalName.CloseRequested, Callable.From<AppWindow, bool>(VirusGameOver), (uint)ConnectFlags.OneShot);
 
-					_sound.Call("adjust_volume", 0, 10);
-					_sound.Call("adjust_volume", 13, 10);
-					SetSingleStateFlag(GameState.VIRUS_GAME_RUNNING, true);
+                    SetSingleStateFlag(GameState.VIRUS_GAME_RUNNING, true);
 				}
 				else
 				{
-					_sound.Call("adjust_volume", 0, -5);
-					_sound.Call("adjust_volume", 13, -5);
 					SetSingleStateFlag(GameState.VIRUS_GAME_RUNNING, false);
 				}
 			break;
@@ -302,7 +300,9 @@ public partial class GameRunner : Node
 	{
 		if (_arrivalStage < BossArrivalStage.MUSIC && _bossTimer <= BossMusicStageTime)
 		{
-			SetArrivalStage(BossArrivalStage.MUSIC);
+            _sound.Call("bus_fade", 3, -25, 2);
+            _sound.Call("bus_fade", 4, -25, 2);
+            SetArrivalStage(BossArrivalStage.MUSIC);
 		}
 		if (_arrivalStage < BossArrivalStage.FOOTSTEPS && _bossTimer <= BossFootstepsStageTime)
 		{

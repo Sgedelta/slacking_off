@@ -233,8 +233,8 @@ func set_arrival_stage(stage: int, time_left: float = 0.0) -> void:
 			if is_instance_valid(_footsteps_tween) and _footsteps_tween.is_running():
 				_footsteps_tween.kill()
 			sound_controller.stop_sound(SoundController.SoundNames.BOS_FOOTSTEPS)
-			sound_controller.adjust_volume(SoundController.SoundNames.BGM, -10)
-			sound_controller.adjust_volume(SoundController.SoundNames.BOS_BGM_KEYS, -10)
+			sound_controller.adjust_volume(SoundController.SoundNames.BGM, -13)
+			sound_controller.adjust_volume(SoundController.SoundNames.BOS_BGM_KEYS, -13)
 			sound_controller.change_clip(SoundController.SoundNames.BGM, "BGM")
 			sound_controller.change_clip(SoundController.SoundNames.BOS_BGM_KEYS, "BGM")
 			_warning.visible = false

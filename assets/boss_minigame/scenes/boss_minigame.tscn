@@ -17,7 +17,7 @@
 [ext_resource type="AudioStream" uid="uid://b68nbeqy2tut4" path="res://assets/boss_minigame/sounds/music/BOS_BGM_BossMusic_v1.wav" id="14_dy1ku"]
 [ext_resource type="AudioStream" uid="uid://bex1m7k4edgi6" path="res://assets/boss_minigame/sounds/music/BOS_BGM_BossFadeInKeys_v1.wav" id="15_02yda"]
 [ext_resource type="AudioStream" uid="uid://dhcqfme8b375g" path="res://assets/boss_minigame/sounds/music/BOS_BGM_BossMusicKeysLoop_v1.wav" id="16_4resx"]
-[ext_resource type="AudioStream" uid="uid://b6lf1qig4ubso" path="res://assets/boss_minigame/sounds/sfx/BOS_SFX_Footsteps.wav" id="18_02yda"]
+[ext_resource type="AudioStream" uid="uid://b86knsjyyrpa5" path="res://assets/boss_minigame/sounds/sfx/BOS_SFX_Footsteps_v1.wav" id="18_02yda"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_cy1bo"]
 
@@ -231,13 +231,14 @@ bus = &"SFX"
 
 [node name="BackgroundMusic" type="AudioStreamPlayer" parent="SoundController" unique_id=438362891]
 stream = SubResource("AudioStreamInteractive_otvj4")
-volume_db = -5.0
+volume_db = -10.0
 bus = &"Music"
 
 [node name="BackgroundMusicKeys" type="AudioStreamPlayer" parent="SoundController" unique_id=1174672013]
 stream = SubResource("AudioStreamInteractive_apnli")
-volume_db = -5.0
+volume_db = -10.0
 bus = &"Music"
 
 [node name="BossFootsteps" type="AudioStreamPlayer" parent="SoundController" unique_id=796999011]
 stream = ExtResource("18_02yda")
+bus = &"Boss Footsteps"

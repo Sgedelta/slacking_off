@@ -42,7 +42,8 @@ public partial class PushyText : Node2D
         TextBox = GetNode<Panel>("PushyTextbox");
         Text = GetNode<RichTextLabel>("PushyTextbox/Text");
 
-        SetText("this is a test of the [b]SetText[/b] method! I hope it works");
+        SetText("this is a test of the [b]SetText[/b] [wave amp=25.0 freq=5.0]method![/wave] I hope it works");
+		StartTypeEffect(0);
 
     }
 

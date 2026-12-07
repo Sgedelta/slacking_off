@@ -213,7 +213,7 @@ func set_progress(new : float):
 	_progress_anim.tween_property(_progress_disp, "self_modulate", Color(1,1,1,1), progress_update_time)
 
 func set_arrival_stage(stage: int, time_left: float = 0.0) -> void:
-	var footsteps : AudioStreamPlayer = sound_controller.sound_players[SoundController.SoundNames.BOS_FOOTSTEPS]
+	var footsteps : AudioStreamPlayer3D = sound_controller.sound_players[SoundController.SoundNames.BOS_FOOTSTEPS]
 	match stage:
 		0:
 			if is_instance_valid(_footsteps_tween) and _footsteps_tween.is_running():
@@ -239,7 +239,7 @@ func set_arrival_stage(stage: int, time_left: float = 0.0) -> void:
 			sound_controller.change_clip(SoundController.SoundNames.BOS_BGM_KEYS, "BGM")
 			_warning.visible = false
 
-func _ramp_volume(player : AudioStreamPlayer, from_db : float, to_db : float, duration : float) -> Tween:
+func _ramp_volume(player : AudioStreamPlayer3D, from_db : float, to_db : float, duration : float) -> Tween:
 	player.volume_db = from_db
 	var t := create_tween()
 	t.tween_property(player, "volume_db", to_db, maxf(duration, 0.01))

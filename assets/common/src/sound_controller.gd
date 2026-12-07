@@ -22,12 +22,20 @@ enum SoundNames {
 }
 
 # === Exported Vars === (snake_case)
-@export var sound_players : Dictionary[SoundNames, AudioStreamPlayer] = {}
+@export var sound_players : Dictionary[SoundNames, Node] = {}
 # === Public Vars === (snake_case)
 
 # === Private Vars === (_underscored_snake_case)
 
 # === Godot Methods ===
+func _ready():
+	for player in sound_players.values():
+		if (player is not AudioStreamPlayer  &&
+			player is not AudioStreamPlayer2D &&
+			player is not AudioStreamPlayer3D):
+				push_error("Nope ", player.Name)
+		pass
+	pass
 
 # === Further Methods === (public snake_case, private _underscored_snake_case, local vars snake_case)
 func play_sound(sound_name : SoundNames):

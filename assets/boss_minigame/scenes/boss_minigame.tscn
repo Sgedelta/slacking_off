@@ -241,4 +241,4 @@ bus = &"Music"
 
 [node name="BossFootsteps" type="AudioStreamPlayer" parent="SoundController" unique_id=796999011]
 stream = ExtResource("18_02yda")
-bus = &"Boss Footsteps"
+bus = &"SFX"

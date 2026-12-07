@@ -19,6 +19,8 @@ enum SoundNames {
 	BOS_VIRUS_JUMP,
 	BOS_BGM_KEYS,
 	BOS_FOOTSTEPS,
+	VIR_MINIGAME_CONFIRM,
+	VIR_MINIGAME_START
 }
 
 # === Exported Vars === (snake_case)

@@ -51,6 +51,7 @@ public partial class AppWindow : AspectRatioContainer
 	private Vector2 _last_click_start;
 	private Vector2 _last_click_size;
 	private Vector2 _last_click_window_pos;
+	private Node _sound;
 
 
 	
@@ -65,10 +66,10 @@ public partial class AppWindow : AspectRatioContainer
 	
 	public override void _Ready()
 	{
-		//runs when the object and its children are ready, Child -> Parent
-		
+        //runs when the object and its children are ready, Child -> Parent
+        _sound = GetNode("SoundController");
 
-	}
+    }
 	
 	// Prefer using PhysicsProcess over Process
 	public override void _PhysicsProcess(double delta)
@@ -191,6 +192,10 @@ public partial class AppWindow : AspectRatioContainer
                     {
                         EmitSignal(SignalName.CloseRequested, this, won); 
                     }), (uint)ConnectFlags.OneShot);
+                }), (uint)ConnectFlags.OneShot);
+				LoadingScreen.Connect(LoadingScreen.SignalName.PlaySound, Callable.From<string>((soundName) =>
+				{
+                    _sound.Call("play_sound", 15);
                 }), (uint)ConnectFlags.OneShot);
                 
                 break;

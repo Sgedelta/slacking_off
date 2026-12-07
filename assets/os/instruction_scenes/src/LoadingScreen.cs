@@ -10,6 +10,7 @@ public partial class LoadingScreen : Control
 {
 	// === Signals === (PascalCaseEventHandler())
 	[Signal] public delegate void GameSceneLoadedOutsideTreeEventHandler(Node GameSceneController);
+	[Signal] public delegate void PlaySoundEventHandler(string SoundName);
 
 	// === Enums === (PascalCase, members CONSTANT_CASE)
 
@@ -32,10 +33,10 @@ public partial class LoadingScreen : Control
 	private RandomNumberGenerator _rng;
 	private Button _confirmButton;
 	private static HashSet<PackedScene> _playedGames = new();
-	
-	// === Godot Methods ===
-	
-	public LoadingScreen()
+
+    // === Godot Methods ===
+
+    public LoadingScreen()
 	{
 		//runs when the object is created in memory, Parent -> Child
 	}
@@ -48,7 +49,7 @@ public partial class LoadingScreen : Control
 		_rng = new RandomNumberGenerator();	
 		_confirmButton = GetNode<Button>("ConfirmButton");
 
-		FirstPlay = !_playedGames.Contains(Instructions.GameToLoad);
+        FirstPlay = !_playedGames.Contains(Instructions.GameToLoad);
 		_confirmButton.Visible = FirstPlay;
 
 		CreateInstructionGrid();
@@ -116,6 +117,7 @@ public partial class LoadingScreen : Control
 		else {
 			GD.Print("first");
 			_confirmButton.Pressed += ReplaceWithGameScene;
+			_confirmButton.Pressed += () => { EmitSignal(SignalName.PlaySound, "MinigameLoadConfirmPrompt"); };
 		}
 	}
 

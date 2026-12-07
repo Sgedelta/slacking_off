@@ -235,8 +235,8 @@ Vector2i(1, 1): {
 script = ExtResource("1_obtmh")
 VirusEnergyGain = 0.5
 VirusEnergyDrainOnGameComplete = 40.0
-BossTimeMin = 15.0
-BossTimeMax = 20.0
+BossTimeMin = 75.0
+BossTimeMax = 115.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=557367281]
 environment = SubResource("Environment_27m30")

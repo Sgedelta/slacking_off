@@ -3,6 +3,8 @@
 [ext_resource type="Theme" uid="uid://c1ut0cwpqg1te" path="res://assets/os/themes/os_main.tres" id="1_7n2r7"]
 [ext_resource type="Script" uid="uid://bkapiwbs0kpgk" path="res://assets/os/src/AppWindow.cs" id="1_aq1hb"]
 [ext_resource type="Texture2D" uid="uid://c5oewdpyjpmw7" path="res://assets/multitask_minigame/sprites/TEMP_virus_pout.png" id="3_2npni"]
+[ext_resource type="Script" uid="uid://lsimij0hdrlw" path="res://assets/common/src/sound_controller.gd" id="4_7n2r7"]
+[ext_resource type="AudioStream" uid="uid://b80vder67x0bw" path="res://assets/os/instruction_scenes/sounds/VIR_SFX_MinigameConfirmPrompt_v1.wav" id="5_aq1hb"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_05bm4"]
 bg_color = Color(0.50710773, 0.0005618423, 0.00030794056, 1)
@@ -132,5 +134,17 @@ scale = Vector2(0.2, 0.2)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 mouse_filter = 0
 texture = SubResource("AtlasTexture_27m30")
+
+[node name="SoundController" type="Node" parent="." unique_id=793918115 node_paths=PackedStringArray("sound_players")]
+script = ExtResource("4_7n2r7")
+sound_players = {
+15: NodePath("MinigameLoadConfirmPrompt")
+}
+metadata/_custom_type_script = "uid://lsimij0hdrlw"
+
+[node name="MinigameLoadConfirmPrompt" type="AudioStreamPlayer" parent="SoundController" unique_id=1052532660]
+stream = ExtResource("5_aq1hb")
+volume_db = -10.0
+bus = &"Computer SFX"
 
 [connection signal="pressed" from="ExitButtonWrapper/ExitButton" to="." method="RequestClose"]

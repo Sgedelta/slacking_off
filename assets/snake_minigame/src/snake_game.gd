@@ -42,6 +42,8 @@ func  _ready() -> void:
 	position = (view - Vector2(grid_size) * tile * s) * 0.5
 	_reset_snake_state()
 	_scatter_apples()
+	sound_controller.play_sound(SoundController.SoundNames.VIR_MINIGAME_START)
+	await sound_controller.sound_players[SoundController.SoundNames.VIR_MINIGAME_START].finished
 	sound_controller.play_sound(SoundController.SoundNames.BGM)
 
 func _on_snake_tick_timeout() -> void:
@@ -183,6 +185,7 @@ func move_snake():
 	if $Apples.take(new_head):
 		$Apples.respawn(grid_size, snake_body + [player.apple_tile])
 		if(tick.get_wait_time() > 0.2):
+			sound_controller.play_sound(SoundController.SoundNames.SNK_EAT_APPLE)
 			tick.set_wait_time(tick.get_wait_time() - 0.01)
 			print(tick.get_wait_time())
 	else:

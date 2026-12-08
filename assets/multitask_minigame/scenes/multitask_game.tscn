@@ -91,9 +91,9 @@ text = "Go Back"
 [node name="SoundController" type="Node" parent="." unique_id=1541544802 node_paths=PackedStringArray("sound_players")]
 script = ExtResource("7_cnp1y")
 sound_players = {
-8: NodePath("VirusSwat"),
-11: NodePath("VirusAppear"),
-12: NodePath("VirusJump")
+9: NodePath("VirusSwat"),
+12: NodePath("VirusAppear"),
+13: NodePath("VirusJump")
 }
 metadata/_custom_type_script = "uid://lsimij0hdrlw"
 

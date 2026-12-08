@@ -195,7 +195,7 @@ public partial class AppWindow : AspectRatioContainer
                 }), (uint)ConnectFlags.OneShot);
 				LoadingScreen.Connect(LoadingScreen.SignalName.PlaySound, Callable.From<string>((soundName) =>
 				{
-                    _sound.Call("play_sound", 15);
+                    _sound.Call("play_sound", 16);
                 }), (uint)ConnectFlags.OneShot);
                 
                 break;

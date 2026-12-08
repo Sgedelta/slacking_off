@@ -14,13 +14,15 @@
 [ext_resource type="Texture2D" uid="uid://dpf5bgedslig8" path="res://assets/snake_minigame/sprites/TESTING_SNK_apple_player_jump.png" id="8_svfap"]
 [ext_resource type="AudioStream" uid="uid://soamhwbqnujj" path="res://assets/snake_minigame/sounds/music/SNK_BGM_SnakeMusic_v2.wav" id="13_l42k0"]
 [ext_resource type="Script" uid="uid://lsimij0hdrlw" path="res://assets/common/src/sound_controller.gd" id="13_svfap"]
-[ext_resource type="AudioStream" uid="uid://c1qfe1vu4mru0" path="res://assets/snake_minigame/sounds/music/VIR_ONCE_VirusWinStinger_v1.mp3" id="15_0dkr6"]
+[ext_resource type="AudioStream" uid="uid://cvf2ijtv57iy5" path="res://assets/snake_minigame/sounds/music/VIR_ONCE_VirusWinStinger_v3.wav" id="15_40fsl"]
 [ext_resource type="AudioStream" uid="uid://denljhbfx8w2b" path="res://assets/snake_minigame/sounds/sfx/SnakeVirusTurning1.wav" id="15_xqnr0"]
+[ext_resource type="AudioStream" uid="uid://dsjwdxn750nsu" path="res://assets/snake_minigame/sounds/music/VIR_ONCE_VirusLoseStinger_v2.wav" id="16_eae11"]
 [ext_resource type="AudioStream" uid="uid://b66621cggeq6f" path="res://assets/snake_minigame/sounds/sfx/SnakeVirusTurning2.wav" id="16_i8w6r"]
-[ext_resource type="AudioStream" uid="uid://byioox4i0oyxc" path="res://assets/snake_minigame/sounds/music/VIR_ONCE_VirusLoseStinger_v1.mp3" id="16_pgvmd"]
 [ext_resource type="AudioStream" uid="uid://bcfifpfrr61uq" path="res://assets/snake_minigame/sounds/sfx/SnakeVirusHitWall1.wav" id="19_tyiuk"]
 [ext_resource type="AudioStream" uid="uid://cwab3rhhbgrv4" path="res://assets/snake_minigame/sounds/sfx/SnakeVirusHitWall2.wav" id="20_40fsl"]
 [ext_resource type="AudioStream" uid="uid://xpw8cj5xqq10" path="res://assets/snake_minigame/sounds/sfx/SnakeVirusEatCursor.wav" id="21_eae11"]
+[ext_resource type="AudioStream" uid="uid://c4gd1c5vqts3a" path="res://assets/snake_minigame/sounds/sfx/VIR_SFX_MinigameStart_v1.wav" id="22_40fsl"]
+[ext_resource type="AudioStream" uid="uid://d3euya6lmx45e" path="res://assets/snake_minigame/sounds/sfx/VIR_SFX_VirusAppleCrunch.wav" id="22_eae11"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_akj05"]
 tile_data = PackedInt32Array(0, 0, 0, 65536, 131072, 0, 1, 131072, 0, 65537, 0, 0)
@@ -186,22 +188,23 @@ sound_players = {
 4: NodePath("SnakeTurn2"),
 5: NodePath("SnakeHitWall1"),
 6: NodePath("SnakeHitWall2"),
-7: NodePath("SnakeEatApple")
+7: NodePath("SnakeEatPlayerApple"),
+8: NodePath("SnakeEatStationaryApple"),
+17: NodePath("MinigameStart")
 }
 
 [node name="MusicPlayer" type="AudioStreamPlayer" parent="SoundController" unique_id=1889858200]
 stream = ExtResource("13_l42k0")
 volume_db = -25.0
-autoplay = true
 bus = &"Computer Music"
 
 [node name="StingerWin" type="AudioStreamPlayer" parent="SoundController" unique_id=1630927647]
-stream = ExtResource("15_0dkr6")
+stream = ExtResource("15_40fsl")
 volume_db = -15.0
 bus = &"Computer Music"
 
 [node name="StingerLoss" type="AudioStreamPlayer" parent="SoundController" unique_id=1188080710]
-stream = ExtResource("16_pgvmd")
+stream = ExtResource("16_eae11")
 volume_db = -15.0
 bus = &"Computer Music"
 
@@ -225,10 +228,19 @@ stream = ExtResource("20_40fsl")
 volume_db = -15.0
 bus = &"Computer SFX"
 
-[node name="SnakeEatApple" type="AudioStreamPlayer" parent="SoundController" unique_id=615251170]
+[node name="SnakeEatPlayerApple" type="AudioStreamPlayer" parent="SoundController" unique_id=615251170]
 stream = ExtResource("21_eae11")
 volume_db = -15.0
 bus = &"Computer SFX"
+
+[node name="SnakeEatStationaryApple" type="AudioStreamPlayer" parent="SoundController" unique_id=1490061119]
+stream = ExtResource("22_eae11")
+volume_db = -20.0
+
+[node name="MinigameStart" type="AudioStreamPlayer" parent="SoundController" unique_id=1915223427]
+stream = ExtResource("22_40fsl")
+volume_db = -25.0
+bus = &"SFX"
 
 [connection signal="pressed" from="GoBackButton" to="LossScreenLoader" method="load_scene"]
 [connection signal="timeout" from="AppleTick" to="Player" method="_on_apple_tick_timeout"]

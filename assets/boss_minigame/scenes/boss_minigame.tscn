@@ -212,10 +212,10 @@ texture = ExtResource("10_dy1ku")
 script = ExtResource("10_cruin")
 sound_players = {
 0: NodePath("BackgroundMusic"),
-9: NodePath("BossSequenceFail"),
-10: NodePath("BossSequenceFinish"),
-13: NodePath("BackgroundMusicKeys"),
-14: NodePath("BossFootsteps")
+10: NodePath("BossSequenceFail"),
+11: NodePath("BossSequenceFinish"),
+14: NodePath("BackgroundMusicKeys"),
+15: NodePath("BossFootsteps")
 }
 metadata/_custom_type_script = "uid://lsimij0hdrlw"
 

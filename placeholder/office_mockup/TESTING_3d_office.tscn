@@ -321,10 +321,10 @@ texture = ExtResource("6_rkaly")
 [node name="SoundController" parent="BossMinigame" index="7" unique_id=1585709474 node_paths=PackedStringArray("sound_players")]
 sound_players = {
 0: NodePath("BackgroundMusic"),
-9: NodePath("BossSequenceFail"),
-10: NodePath("BossSequenceFinish"),
-13: NodePath("BackgroundMusicKeys"),
-14: NodePath("BossFootsteps3D")
+10: NodePath("BossSequenceFail"),
+11: NodePath("BossSequenceFinish"),
+14: NodePath("BackgroundMusicKeys"),
+15: NodePath("BossFootsteps3D")
 }
 
 [node name="BossFootsteps3D" type="AudioStreamPlayer3D" parent="BossMinigame/SoundController" index="0" unique_id=342881997]

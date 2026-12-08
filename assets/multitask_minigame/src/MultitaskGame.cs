@@ -211,13 +211,13 @@ public partial class MultitaskGame : Node
 
 		pb.Init(PullbacksSpawned, virus_data); 
 		PullbacksSpawned += 1;
-		_sound.Call("play_sound", 11);
+		_sound.Call("play_sound", 12);
 
 		_virusInstances.Add(pb);
 		pb.OnDraggedToZero += KillVirus;
 		
 		GetTree().CreateTimer(3.5).Timeout += () => {
-			_sound.Call("play_sound", 12);
+			_sound.Call("play_sound", 13);
 		};
 
 		pb.OnWaitedMax += () => {
@@ -245,7 +245,7 @@ public partial class MultitaskGame : Node
 
 		removed.QueueFree();
 
-		_sound.Call("play_sound", 8);
+		_sound.Call("play_sound", 9);
 
 		EmitSignal(SignalName.OnPullbackClosed, index);
 	}

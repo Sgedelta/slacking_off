@@ -138,7 +138,7 @@ texture = SubResource("AtlasTexture_27m30")
 [node name="SoundController" type="Node" parent="." unique_id=793918115 node_paths=PackedStringArray("sound_players")]
 script = ExtResource("4_7n2r7")
 sound_players = {
-15: NodePath("MinigameLoadConfirmPrompt")
+16: NodePath("MinigameLoadConfirmPrompt")
 }
 metadata/_custom_type_script = "uid://lsimij0hdrlw"
 

@@ -30,5 +30,18 @@ theme = ExtResource("2_0rtli")
 bbcode_enabled = true
 text = "Replace Me with your instruction text!"
 
+[node name="ButtonContainer" type="HFlowContainer" parent="PushyText/PushyTextbox" unique_id=1236764816]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -80.0
+offset_right = -10.0
+offset_bottom = -10.0
+theme = ExtResource("2_0rtli")
+alignment = 1
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1536437662]
 texture = ExtResource("1_ruadw")

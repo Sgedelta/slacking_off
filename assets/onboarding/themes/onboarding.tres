@@ -1,6 +1,8 @@
 [gd_resource type="Theme" format=3 uid="uid://f2aphmg6ygts"]
 
 [resource]
+Button/font_sizes/font_size = 36
+HFlowContainer/constants/h_separation = 15
 RichTextLabel/font_sizes/bold_font_size = 36
 RichTextLabel/font_sizes/bold_italics_font_size = 36
 RichTextLabel/font_sizes/italics_font_size = 36

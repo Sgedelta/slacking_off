@@ -12,8 +12,8 @@
 [ext_resource type="Texture2D" uid="uid://drygsy43mbq4" path="res://assets/snake_minigame/sprites/TESTING_SNK_apple_player_bend.png" id="7_l42k0"]
 [ext_resource type="PackedScene" uid="uid://buw8yg5q65vxc" path="res://assets/main_menu/scenes/loss_screen_loader.tscn" id="8_i32xs"]
 [ext_resource type="Texture2D" uid="uid://dpf5bgedslig8" path="res://assets/snake_minigame/sprites/TESTING_SNK_apple_player_jump.png" id="8_svfap"]
-[ext_resource type="AudioStream" uid="uid://soamhwbqnujj" path="res://assets/snake_minigame/sounds/music/SNK_BGM_SnakeMusic_v2.wav" id="13_l42k0"]
 [ext_resource type="Script" uid="uid://lsimij0hdrlw" path="res://assets/common/src/sound_controller.gd" id="13_svfap"]
+[ext_resource type="AudioStream" uid="uid://dsq2mn4wfselg" path="res://assets/snake_minigame/sounds/music/SNK_BGM_SnakeMusic_v4.wav" id="14_eae11"]
 [ext_resource type="AudioStream" uid="uid://cvf2ijtv57iy5" path="res://assets/snake_minigame/sounds/music/VIR_ONCE_VirusWinStinger_v3.wav" id="15_40fsl"]
 [ext_resource type="AudioStream" uid="uid://denljhbfx8w2b" path="res://assets/snake_minigame/sounds/sfx/SnakeVirusTurning1.wav" id="15_xqnr0"]
 [ext_resource type="AudioStream" uid="uid://dsjwdxn750nsu" path="res://assets/snake_minigame/sounds/music/VIR_ONCE_VirusLoseStinger_v2.wav" id="16_eae11"]
@@ -194,7 +194,7 @@ sound_players = {
 }
 
 [node name="MusicPlayer" type="AudioStreamPlayer" parent="SoundController" unique_id=1889858200]
-stream = ExtResource("13_l42k0")
+stream = ExtResource("14_eae11")
 volume_db = -25.0
 bus = &"Computer Music"
 
@@ -236,11 +236,12 @@ bus = &"Computer SFX"
 [node name="SnakeEatStationaryApple" type="AudioStreamPlayer" parent="SoundController" unique_id=1490061119]
 stream = ExtResource("22_eae11")
 volume_db = -20.0
+bus = &"Computer SFX"
 
 [node name="MinigameStart" type="AudioStreamPlayer" parent="SoundController" unique_id=1915223427]
 stream = ExtResource("22_40fsl")
 volume_db = -25.0
-bus = &"SFX"
+bus = &"Computer Music"
 
 [connection signal="pressed" from="GoBackButton" to="LossScreenLoader" method="load_scene"]
 [connection signal="timeout" from="AppleTick" to="Player" method="_on_apple_tick_timeout"]

@@ -1,10 +1,21 @@
 [gd_scene format=3 uid="uid://bxinbyimhlp3j"]
 
+[ext_resource type="Script" uid="uid://cld0f7jcxogbp" path="res://assets/onboarding/src/PushyController.cs" id="1_1gpnl"]
 [ext_resource type="Script" uid="uid://j2nou6121cal" path="res://assets/onboarding/src/PushyText.cs" id="1_hli4b"]
 [ext_resource type="Texture2D" uid="uid://day2ibdbppyxu" path="res://assets/onboarding/sprites/clippy_PLACEHOLDER.png" id="1_ruadw"]
 [ext_resource type="Theme" uid="uid://f2aphmg6ygts" path="res://assets/onboarding/themes/onboarding.tres" id="2_0rtli"]
+[ext_resource type="Script" uid="uid://duwm12p7nb5bh" path="res://assets/common/src/A2DClickChecker.cs" id="5_pgbds"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1gpnl"]
+size = Vector2(489, 238)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1gpnl"]
+radius = 61.607765
+height = 268.0
 
 [node name="PushyParent" type="Node2D" unique_id=1776555179]
+script = ExtResource("1_1gpnl")
+OnboardingFilePath = "res://placeholder/TEMP_dialog_data/pushy_example_dialog.txt"
 
 [node name="PushyText" type="Node2D" parent="." unique_id=270903985]
 position = Vector2(-78, -72)
@@ -16,6 +27,8 @@ TimePerCharacterVariance = 0.05
 anchors_preset = -1
 offset_left = -500.0
 offset_top = -250.0
+mouse_filter = 2
+theme = ExtResource("2_0rtli")
 
 [node name="Text" type="RichTextLabel" parent="PushyText/PushyTextbox" unique_id=430664554]
 layout_mode = 1
@@ -26,9 +39,11 @@ offset_left = 10.0
 offset_top = 10.0
 offset_right = -10.0
 offset_bottom = -10.0
+mouse_filter = 2
 theme = ExtResource("2_0rtli")
 bbcode_enabled = true
 text = "Replace Me with your instruction text!"
+visible_characters_behavior = 1
 
 [node name="ButtonContainer" type="HFlowContainer" parent="PushyText/PushyTextbox" unique_id=1236764816]
 layout_mode = 1
@@ -40,8 +55,21 @@ offset_left = 10.0
 offset_top = -80.0
 offset_right = -10.0
 offset_bottom = -10.0
+mouse_filter = 0
 theme = ExtResource("2_0rtli")
 alignment = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1536437662]
 texture = ExtResource("1_ruadw")
+
+[node name="InteractArea" type="Area2D" parent="." unique_id=1984003116]
+script = ExtResource("5_pgbds")
+
+[node name="TextBox" type="CollisionShape2D" parent="InteractArea" unique_id=84963839]
+position = Vector2(-327.5, -198)
+shape = SubResource("RectangleShape2D_1gpnl")
+
+[node name="Pushy" type="CollisionShape2D" parent="InteractArea" unique_id=129597425]
+position = Vector2(-18.000004, -14)
+rotation = 0.21794061
+shape = SubResource("CapsuleShape2D_1gpnl")

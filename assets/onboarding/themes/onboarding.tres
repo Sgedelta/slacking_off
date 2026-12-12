@@ -1,8 +1,30 @@
 [gd_resource type="Theme" format=3 uid="uid://f2aphmg6ygts"]
 
+[ext_resource type="StyleBox" uid="uid://c1rfrolthmjfm" path="res://assets/os/themes/os_light_dark_box.tres" id="1_jj8t3"]
+[ext_resource type="Texture2D" uid="uid://c75l6t8qh8rs6" path="res://assets/os/sprites/OS_texture_light-dark_placeholder.png" id="1_u2fkm"]
+[ext_resource type="StyleBox" uid="uid://cstg3o02ax8ct" path="res://assets/os/themes/os_dark_light_box.tres" id="2_lgwwj"]
+[ext_resource type="StyleBox" uid="uid://dg6h47idpbona" path="res://assets/os/themes/os_dark_light_highlighted_box.tres" id="3_pw74g"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vim8i"]
+texture = ExtResource("1_u2fkm")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
 [resource]
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(0.17283267, 0.17283267, 0.17283261, 1)
 Button/font_sizes/font_size = 36
+Button/styles/disabled = ExtResource("1_jj8t3")
+Button/styles/focus = ExtResource("2_lgwwj")
+Button/styles/hover = ExtResource("3_pw74g")
+Button/styles/normal = ExtResource("1_jj8t3")
+Button/styles/pressed = ExtResource("2_lgwwj")
 HFlowContainer/constants/h_separation = 15
+Panel/styles/panel = SubResource("StyleBoxTexture_vim8i")
+RichTextLabel/colors/default_color = Color(0, 0, 0, 1)
 RichTextLabel/font_sizes/bold_font_size = 36
 RichTextLabel/font_sizes/bold_italics_font_size = 36
 RichTextLabel/font_sizes/italics_font_size = 36

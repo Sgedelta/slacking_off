@@ -1,0 +1,4 @@
+pushy_hello_1|Hi! I am [b]Pushy[/b], your virtual overseer/proctor/watchtower/watchman/keeper/warder||pushy_hello_2
+pushy_hello_2|It looks like your boss is not happy with your performance.|"Yes|No"|"pushy_hello_yes_help|pushy_hello_no_help"
+pushy_hello_no_help|I am here to make sure you stop wasting time. ||STOP
+pushy_hello_yes_help|Your boss will also be checking on you.||STOP

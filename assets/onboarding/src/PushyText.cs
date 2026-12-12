@@ -26,11 +26,22 @@ public partial class PushyText : Node2D
 	public RichTextLabel Text;
 	public HFlowContainer ButtonContainer;
 
+
+	public bool IsTypewriterRunning
+	{
+		get
+		{
+			return IsInstanceValid(_typewriterTween) && _typewriterTween.IsRunning();
+		}
+	}
+
 	// === Private Vars === (_underscoredCamelCase)
 	private RandomNumberGenerator _rng;
 	private Tween _typewriterTween;
 
 	private bool _buttonAdjusted = false;
+	private bool _allTextShown = false;
+	private string? _simpleNextID = null;
 	
 	// === Godot Methods ===
 	
@@ -48,23 +59,31 @@ public partial class PushyText : Node2D
         Text = TextBox.GetNode<RichTextLabel>("Text");
 		ButtonContainer = TextBox.GetNode<HFlowContainer>("ButtonContainer");
 
-        SetText("this is a test of the [b]SetText[/b] [wave amp=25.0 freq=5.0]method![/wave] I hope it works");
-		StartTypeEffect(0);
-
-		var opts = new Array<string>() { "YES", "NO" };
-        var gotos = new Array<string>() { "NEXT", "STOP" };
-
-		SetButtons(opts, gotos);
 
     }
 
     // === Further Methods === (PascalCase, local variables camelCase)
 
+	public void SetFromEntry(TextEntry e)
+	{
+		SetText(e.FormattedText);
+		SetButtons(e.ButtonOptions, e.Gotos);
+        // gotos garunteed to have at least 1 entry, which will be the next option or "STOP". don't set simple next if there are multiple options
+        if (e.Gotos.Count == 1)
+		{
+            _simpleNextID = e.Gotos[0];
+        }
+		else
+		{
+			// set back to null to make sure previous one doesn't run again
+			_simpleNextID = null;
+		}
+    }
+
 	public void SetText(string formattedText)
 	{
         Text.Text = formattedText;
 		StartTypeEffect();
-		FastForwardTypewriter();
     }
 
 	public void SetText(string formattedText, bool anim)
@@ -84,11 +103,12 @@ public partial class PushyText : Node2D
     {
         Text.Text = formattedText;
 		Text.VisibleCharacters = -1;
+        _allTextShown = true;
     }
 
     public void SetAllCharactersHidden()
 	{
-		if (IsInstanceValid(_typewriterTween) && _typewriterTween.IsRunning())
+		if (IsTypewriterRunning)
 		{
 			_typewriterTween.Kill();
 		}
@@ -97,13 +117,14 @@ public partial class PushyText : Node2D
 
 	public void StartTypeEffect(int fromAmount = 0)
 	{
-        if (IsInstanceValid(_typewriterTween) && _typewriterTween.IsRunning())
+        if (IsTypewriterRunning)
         {
             _typewriterTween.Kill();
         }
 		Text.VisibleCharacters = fromAmount;
+        _allTextShown = false;
 
-		string parsed = Text.GetParsedText();
+        string parsed = Text.GetParsedText();
 
 		_typewriterTween = CreateTween();
 		for(int i = 0; i < parsed.Length; i++) 
@@ -116,19 +137,33 @@ public partial class PushyText : Node2D
 						)
 					);
 		}
-		_typewriterTween.TweenCallback(Callable.From(() => { EmitSignal(SignalName.FinishedTextDisplay); }));
+		_typewriterTween.TweenCallback(Callable.From(() => { 
+			EmitSignal(SignalName.FinishedTextDisplay);
+            Text.VisibleCharacters = -1;
+            _allTextShown = true;
+        }));
     }
 
 	public void FastForwardTypewriter()
 	{
-		if (IsInstanceValid(_typewriterTween) && _typewriterTween.IsRunning())
+		if (IsTypewriterRunning)
         {
             _typewriterTween.Kill();
-        }
 
-		Text.VisibleCharacters = -1;
-        EmitSignal(SignalName.FinishedTextDisplay);
+            Text.VisibleCharacters = -1;
+            _allTextShown = true;
+            EmitSignal(SignalName.FinishedTextDisplay);
+        }
     }
+
+	// requests to move to the next item if there is only one. if there are multiple, will not do anything. must have called set by entry or passed a next
+	public void MoveToNext(string? next = null)
+	{
+		if ((next ?? _simpleNextID) != null)
+		{
+			EmitSignal(SignalName.NextRequested, (next ?? _simpleNextID));
+		}
+	}
 
 
 	public void SetButtonAdjusted(bool value)
@@ -145,16 +180,27 @@ public partial class PushyText : Node2D
 		_buttonAdjusted = value;
 	}
 
+	private void ClearButtonContainer()
+	{
+        foreach (Node c in ButtonContainer.GetChildren())
+        {
+            c.QueueFree();
+        }
+    }
+
 	public void SetButtons(Array<string> options, Array<string> gotos, int buttonsPerRow = 2)
 	{
-		if(options == null || options.Count == 0)
+		foreach(string o in options)
+		{
+			GD.Print("Option: ", o);
+		}
+
+		ClearButtonContainer();
+
+        if (options == null || options.Count == 0)
 		{
 			SetButtonAdjusted(false);
-			foreach (Node c in ButtonContainer.GetChildren())
-			{
-				c.QueueFree();
-			}
-			return;
+            return;
 		}
 
 		float buttonMinWidth = ((ButtonContainer.Size.X - ButtonContainer.GetThemeConstant("h_separation")) / buttonsPerRow) - 2.0f; //-2 here for a bit of forgiveness
@@ -174,10 +220,15 @@ public partial class PushyText : Node2D
 			b.Name = $"DialogButton_{next}";
 			b.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
 			b.CustomMinimumSize = new Vector2(buttonMinWidth, 0.0f);
+			b.Visible = _allTextShown;
+			Connect(SignalName.FinishedTextDisplay, Callable.From(() => { b.Visible = true; }), (uint)ConnectFlags.OneShot);
 
 			ButtonContainer.AddChild(b);
 		}
 
-	}
+        SetButtonAdjusted(true);
+
+
+    }
 
 }

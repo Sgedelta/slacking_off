@@ -1,0 +1,9 @@
+example_dialog_1|Hello! I'm [b]Pushy the Pencil[/b], and I'm your new virtual monitor!|Okay|example_dialog_2
+example_dialog_2|I was installed because you were falling behind on your work. [b]Uh oh![/b]|==>|example_dialog_3
+example_dialog_3|There won't always be a button here, by the way! just click and [wave amp=20.0 freq=2.0]I'll keep talking[/wave]||example_dialog_4
+example_dialog_4|The rest of this dialog is [color=red]extremely placeholder![/color] I'll be your future onboarding help.||example_dialog_5
+example_dialog_5|the team is still working on that, though! don't worry about it :>||example_dialog_6
+example_dialog_6|There's also branching dialog! make me say  [wave amp=20.0 freq=2.0]different things![/wave]|"I love that|I hate that"|"example_dialog_7|example_dialog_8"
+example_dialog_7|Me too! Isn't it exciting.||example_dialog_9
+example_dialog_8|Okay. Rude. We put effort into that.||example_dialog_9
+example_dialog_9|I'm going away now! Enjoy the game!!||END_CONV

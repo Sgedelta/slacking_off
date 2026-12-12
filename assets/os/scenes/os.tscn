@@ -146,7 +146,7 @@ texture = SubResource("GradientTexture2D_vim8i")
 
 [node name="BoundsIsometricParent" type="Node2D" parent="Wallpaper" unique_id=1258930853]
 rotation = -0.7853982
-scale = Vector2(0.70710677, 1.4142135)
+scale = Vector2(0.7071067, 1.4142134)
 
 [node name="VirusScreenBounds" type="StaticBody2D" parent="Wallpaper/BoundsIsometricParent" unique_id=1607566652]
 physics_material_override = ExtResource("9_uunjw")

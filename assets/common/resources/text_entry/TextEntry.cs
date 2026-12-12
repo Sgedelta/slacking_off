@@ -24,16 +24,16 @@ public partial class TextEntry : Resource
     /// use special Goto key "STOP" to end text display. If no Gotos provided, STOP is default.
     /// </summary>
     /// <param name="csvLine"></param>
-    public TextEntry(string csvLine, char delimiter = '\t')
+    public TextEntry(string csvLine, char sectionDelim = '\t', char optionDelim = '|')
     {
         // properly process line
-        Array<string> data = ProcessEncodedString(csvLine, delimiter);
+        Array<string> data = ProcessEncodedString(csvLine, sectionDelim);
 
         // set fields with defaults
         ID = data[0] ?? "STOP";
         FormattedText = data[1] ?? "";
-        ButtonOptions = ProcessEncodedString(data[2] ?? "", '|');
-        Gotos = ProcessEncodedString(data[3] ?? "", '|');
+        ButtonOptions = ProcessEncodedString(data[2] ?? "", optionDelim);
+        Gotos = ProcessEncodedString(data[3] ?? "", optionDelim);
 
         if (Gotos.Count == 0)
         {
@@ -76,7 +76,12 @@ public partial class TextEntry : Resource
                 curr.Append(c);
             }
         }
-        ret.Add(curr.ToString()); // adds final
+        // adds final if it exists
+        if (curr.Length > 0)
+        {
+            ret.Add(curr.ToString()); 
+        }
+        
 
         return ret;
     }

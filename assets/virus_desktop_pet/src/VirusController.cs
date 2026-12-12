@@ -323,7 +323,7 @@ public partial class VirusController : Node2D
 				break;
 
 			case VirusState.ASLEEP:
-				// TODO: Make more developed! for now just sleeps for 10 seconds..
+				// TODO: Make more developed! for now just sleeps for 4 seconds..
 				if(_timeInState > 4.0f)
 				{
 					newState = VirusState.WANDER;
